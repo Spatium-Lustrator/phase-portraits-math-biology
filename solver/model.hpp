@@ -3,6 +3,8 @@ struct SystemState {
     double u;
     double v;
 
+    SystemState(double value_u, double value_v);
+
 };
 
 class Model {
@@ -12,10 +14,6 @@ protected:
     SystemState starting_condition;
 
 public:
-
-    Model();
-
-    ~Model();
 
     SystemState get_starting_condition();
 

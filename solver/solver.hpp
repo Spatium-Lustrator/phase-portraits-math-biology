@@ -8,7 +8,7 @@ protected:
     std::string directory_charts_data;
     std::string file_name_to_save_charts_data;
 
-    virtual SystemState step(SystemState (*f)(SystemState state), SystemState current_state, double h);
+    virtual SystemState step(SystemState (*f)(SystemState state), SystemState current_state, double h) = 0;
 
 public:
 
