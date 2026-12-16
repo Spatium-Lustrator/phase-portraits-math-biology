@@ -6,6 +6,9 @@ class Solver {
 protected:
 
     std::string directory_charts_data;
+    std::string file_name_to_save_charts_data;
+
+    virtual SystemState step(SystemState (*f)(SystemState state), SystemState current_state, double h);
 
 public:
 
@@ -13,7 +16,9 @@ public:
 
     ~Solver();
 
-    virtual SystemState step(SystemState (*f)(SystemState state), SystemState current_state, double h);
+    std::string get_file_name_to_save_charts_data();
+
+    void set_file_name_to_save_charts_data(std::string file_name);
 
     virtual void solve(Model model, double t_start, double t_end, double h);
 
@@ -33,17 +38,44 @@ public:
 
 class SolverRK2: protected Solver {
 
+protected:
+
+    SystemState step(SystemState (*f)(SystemState state), SystemState current_state, double h) override;
+
+public:
+
     void solve(Model model, double t_start, double t_end, double h) override;
 
 };
 
 class SolverAdamsBushforte: protected SolverMultistep, protected SolverRK2 {
 
+protected:
+
+    SystemState step(SystemState (*f)(SystemState state), SystemState current_state, double h) override;
+
+public:
+
     void solve(Model model, double t_start, double t_end, double h) override;
 
 };
 
 class SolverAdamsMoultone: protected SolverMultistep, protected SolverRK2{
+
+protected:
+
+    SystemState step(SystemState (*f)(SystemState state), SystemState current_state, double h) override;
+
+public:
+
+    void solve(Model model, double t_start, double t_end, double h) override;
+
+};
+
+class SolverCubicSpline: protected Solver {
+
+
+public:
 
     void solve(Model model, double t_start, double t_end, double h) override;
 
