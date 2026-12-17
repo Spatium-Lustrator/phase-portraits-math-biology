@@ -1,1 +1,1 @@
-Можно ли использовать https://github.com/abodelot/sfml-widgets ??
+*Красивое описание*

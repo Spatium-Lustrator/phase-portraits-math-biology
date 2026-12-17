@@ -8,6 +8,10 @@ int main() {
     Window window(VideoMode(640, 480), "Hello World");
     Event event;
     
+    // String drawing_string; 
+    // // Event event;
+    // Text text;
+    // Font font;
 
     while (window.isOpen()) {
         
