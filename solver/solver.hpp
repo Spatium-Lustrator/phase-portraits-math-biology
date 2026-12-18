@@ -1,5 +1,5 @@
 #include <fstream>
-#include <model.hpp>
+#include <solver/model.hpp>
 
 class Solver {
 
@@ -22,20 +22,22 @@ public:
 
     void set_file_name_to_save_charts_data(std::string file_name);
 
-    virtual void solve(Model &model, double t_start, double t_end, double h);
+    virtual void solve(Model &model, double t_start, double t_end, double h) = 0;
 
 };
 
-class SolverMultistep: Solver {
+// class SolverMultistep: Solver {
 
-protected:
+// protected:
 
-    void find_first_steps(Model model, double t_start, double h);
+//     SystemState step(Model &model, SystemState current_state, double current_t, double h) override;
 
-public:
+//     void find_first_steps(Model model, double t_start, double h);
+
+// public:
 
 
-};
+// };
 
 
 class SolverRK2: public Solver {
@@ -54,38 +56,42 @@ public:
 
 };
 
-class SolverAdamsBushforte: public SolverMultistep, protected SolverRK2 {
+// class SolverAdamsBushforte: public SolverMultistep, protected SolverRK2 {
 
-protected:
+// protected:
 
-    //SystemState step(SystemState (*f)(double t, SystemState state), SystemState current_state, double current_t,double h) override;
+//     //SystemState step(SystemState (*f)(double t, SystemState state), SystemState current_state, double current_t,double h) override;
 
-    SystemState step(Model &model, SystemState current_state, double current_t,double h) override;
+//     SystemState step(Model &model, SystemState current_state, double current_t,double h) override;
 
-public:
+// public:
 
-    void solve(Model &model, double t_start, double t_end, double h) override;
+//     void solve(Model &model, double t_start, double t_end, double h) override;
 
-};
+// };
 
-class SolverAdamsMoultone: public SolverMultistep, protected SolverRK2{
+// class SolverAdamsMoultone: public SolverMultistep, protected SolverRK2{
 
-protected:
+// protected:
 
-    // SystemState step(SystemState (*f)(double t, SystemState state), SystemState current_state, double current_t, double h) override;
-    SystemState step(Model &model, SystemState current_state, double current_t,double h) override;
+//     // SystemState step(SystemState (*f)(double t, SystemState state), SystemState current_state, double current_t, double h) override;
+//     SystemState step(Model &model, SystemState current_state, double current_t,double h) override;
 
-public:
+// public:
 
-    void solve(Model &model, double t_start, double t_end, double h) override;
+//     void solve(Model &model, double t_start, double t_end, double h) override;
 
-};
+// };
 
-class SolverCubicSpline: public Solver {
+// class SolverCubicSpline: public Solver {
+
+// protected:
+
+//     SystemState step(Model &model, SystemState current_state, double current_t, double h) override;
 
 
-public:
+// public:
 
-    void solve(Model &model, double t_start, double t_end, double h) override;
+//     void solve(Model &model, double t_start, double t_end, double h) override;
 
-};
+// };

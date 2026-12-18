@@ -1,4 +1,4 @@
-#include "solver.hpp"
+#include "solver/solver.hpp"
 
 #include <fstream>
 
@@ -6,7 +6,7 @@ using namespace std;
 
 int main(int argc, char** argv) {
 
-    ofstream outFile(argv[1]);
+    // ofstream outFile(argv[1]);
 
     SolverRK2 slv("temporary-files/charts_data");
     slv.set_file_name_to_save_charts_data("ou1.txt");

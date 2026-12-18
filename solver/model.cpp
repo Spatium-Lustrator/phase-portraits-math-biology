@@ -47,6 +47,8 @@ SystemState ModelLotkeVolterraBasic::f(double t, SystemState state) {
 
     SystemState new_state(u_new, v_new);
 
+    return new_state;
+
 };
 
 /* ModelLotkeVolterraCompetition */
@@ -72,6 +74,8 @@ SystemState ModelLotkeVolterraCompetition::f(double t, SystemState state) {
 
     SystemState new_state(u_new, v_new);
 
+    return new_state;
+
 };
 
 /* GauseCompetition */
@@ -96,6 +100,8 @@ SystemState GauseCompetition::f(double t, SystemState state) {
     double v_new = (state.v)*(gamma - beta*state.v - state.u);
 
     SystemState new_state(u_new, v_new);
+
+    return new_state;
 
 };
 
