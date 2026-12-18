@@ -14,7 +14,7 @@ public:
 
     Solver(std::string value_directory_charts_data);
 
-    ~Solver();
+    // ~Solver();
 
     std::string get_file_name_to_save_charts_data();
 
@@ -43,6 +43,8 @@ protected:
     SystemState step(SystemState (*f)(SystemState state), SystemState current_state, double h) override;
 
 public:
+
+    SolverRK2(std::string value_directory_charts_data);
 
     void solve(Model model, double t_start, double t_end, double h) override;
 

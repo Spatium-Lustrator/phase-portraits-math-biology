@@ -1,15 +1,30 @@
 #include "model.hpp"
 
-SystemState::SystemState(double value_u, double value_v) {
+/* SystemState */
 
-    u = value_u;
-    v = value_v;
+SystemState::SystemState() : u(0.0), v(0.0) {};
+
+SystemState::SystemState(double value_u, double value_v) : u(value_u), v(value_v) {};
+
+SystemState SystemState::operator*(double value) {
+
+    return SystemState(u*value, v*value);
 
 };
+
+SystemState SystemState::operator+(SystemState &other) {
+
+    return SystemState(u+other.u, v+other.v);
+
+};
+
+/* Model */
 
 SystemState Model::get_starting_condition() { return starting_condition; };
 
 void Model::set_starting_condition(SystemState new_value_starting_condition) { starting_condition = new_value_starting_condition; };
+
+/* ModelLotkeVolterraBasic */
 
 double ModelLotkeVolterraBasic::get_gamma() { return gamma; };
 
@@ -23,6 +38,8 @@ SystemState ModelLotkeVolterraBasic::f(SystemState state) {
     SystemState new_state(u_new, v_new);
 
 };
+
+/* ModelLotkeVolterraCompetition */
 
 double ModelLotkeVolterraCompetition::get_alpha() { return alpha; };
 
@@ -46,6 +63,8 @@ SystemState ModelLotkeVolterraCompetition::f(SystemState state) {
     SystemState new_state(u_new, v_new);
 
 };
+
+/* GauseCompetition */
 
 double GauseCompetition::get_alpha() { return alpha; };
 

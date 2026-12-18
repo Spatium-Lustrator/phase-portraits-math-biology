@@ -3,7 +3,13 @@ struct SystemState {
     double u;
     double v;
 
+    SystemState();
+
     SystemState(double value_u, double value_v);
+
+    SystemState operator*(double value);
+
+    SystemState operator+(SystemState &other);
 
 };
 
