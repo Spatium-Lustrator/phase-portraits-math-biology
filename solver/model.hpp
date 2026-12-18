@@ -33,13 +33,15 @@ public:
 
 };
 
-class ModelLotkeVolterraBasic: protected Model {
+class ModelLotkeVolterraBasic: public Model {
 
 protected:
 
     double gamma;
 
 public:
+
+    ModelLotkeVolterraBasic();
 
     double get_gamma();
 
@@ -49,7 +51,7 @@ public:
 
 };
 
-class ModelLotkeVolterraCompetition: protected Model {
+class ModelLotkeVolterraCompetition: public Model {
 
 protected:
 
@@ -71,7 +73,7 @@ public:
 
 };
 
-class GauseCompetition: protected Model {
+class GauseCompetition: public Model {
 
 protected:
 

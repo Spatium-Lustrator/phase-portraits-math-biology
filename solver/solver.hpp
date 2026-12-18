@@ -38,7 +38,7 @@ public:
 };
 
 
-class SolverRK2: protected Solver {
+class SolverRK2: public Solver {
 
 protected:
 
@@ -54,7 +54,7 @@ public:
 
 };
 
-class SolverAdamsBushforte: protected SolverMultistep, protected SolverRK2 {
+class SolverAdamsBushforte: public SolverMultistep, protected SolverRK2 {
 
 protected:
 
@@ -68,7 +68,7 @@ public:
 
 };
 
-class SolverAdamsMoultone: protected SolverMultistep, protected SolverRK2{
+class SolverAdamsMoultone: public SolverMultistep, protected SolverRK2{
 
 protected:
 
@@ -81,7 +81,7 @@ public:
 
 };
 
-class SolverCubicSpline: protected Solver {
+class SolverCubicSpline: public Solver {
 
 
 public:

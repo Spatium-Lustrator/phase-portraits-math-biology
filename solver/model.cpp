@@ -34,11 +34,13 @@ void Model::set_starting_condition(SystemState new_value_starting_condition) { s
 
 /* ModelLotkeVolterraBasic */
 
+ModelLotkeVolterraBasic::ModelLotkeVolterraBasic() : gamma(0.0) {};
+
 double ModelLotkeVolterraBasic::get_gamma() { return gamma; };
 
 void ModelLotkeVolterraBasic::set_gamma(double new_value_gamma) { gamma = new_value_gamma; };
 
-SystemState ModelLotkeVolterraBasic::f(SystemState state) {
+SystemState ModelLotkeVolterraBasic::f(double t, SystemState state) {
 
     double u_new = state.u*(1 - state.v);
     double v_new = gamma*(state.v)*(state.u - 1);
@@ -63,7 +65,7 @@ void ModelLotkeVolterraCompetition::set_beta(double new_value_beta) { beta = new
 void ModelLotkeVolterraCompetition::set_gamma(double new_value_gamma) { gamma = new_value_gamma; };
 
 
-SystemState ModelLotkeVolterraCompetition::f(SystemState state) {
+SystemState ModelLotkeVolterraCompetition::f(double t, SystemState state) {
 
     double u_new = state.u*(1 - alpha*(state.u) - state.v);
     double v_new = (state.v)*(-gamma - beta*state.v + state.u);
@@ -88,7 +90,7 @@ void GauseCompetition::set_beta(double new_value_beta) { beta = new_value_beta; 
 void GauseCompetition::set_gamma(double new_value_gamma) { gamma = new_value_gamma; };
 
 
-SystemState GauseCompetition::f(SystemState state) {
+SystemState GauseCompetition::f(double t, SystemState state) {
 
     double u_new = state.u*(1 - alpha*(state.u) - state.v);
     double v_new = (state.v)*(gamma - beta*state.v - state.u);
