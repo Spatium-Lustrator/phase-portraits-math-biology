@@ -18,6 +18,14 @@ SystemState operator*(double value, const SystemState &state) {
 
 };
 
+std::ostream& operator<<(std::ostream &out, SystemState &s) {
+
+    out << s.u << " " << s.v << std::endl;
+
+    return out;
+
+};
+
 /* Model */
 
 SystemState Model::get_starting_condition() { return starting_condition; };

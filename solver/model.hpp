@@ -1,3 +1,5 @@
+#include <fstream>
+
 struct SystemState {
     
     double u;
@@ -13,6 +15,8 @@ SystemState operator+(const SystemState &state_first, const SystemState &state_s
 
 SystemState operator*(double value, const SystemState &state);
 
+std::ostream& operator<<(std::ostream &out, SystemState &s);
+
 class Model {
 
 protected:
@@ -25,7 +29,7 @@ public:
 
     void set_starting_condition(SystemState new_value_starting_condition);
 
-    virtual SystemState f(SystemState state) = 0;
+    virtual SystemState f(double t, SystemState state) = 0;
 
 };
 
@@ -41,7 +45,7 @@ public:
 
     void set_gamma(double new_value_gamma);
 
-    SystemState f(SystemState state) override;
+    SystemState f(double t, SystemState state) override;
 
 };
 
@@ -63,7 +67,7 @@ public:
     void set_beta(double new_value_beta);
     void set_gamma(double new_value_gamma);
 
-    SystemState f(SystemState state) override;
+    SystemState f(double t, SystemState state) override;
 
 };
 
@@ -85,6 +89,6 @@ public:
     void set_beta(double new_value_beta);
     void set_gamma(double new_value_gamma);
 
-    SystemState f(SystemState state) override;
+    SystemState f(double t, SystemState state) override;
 
 };
