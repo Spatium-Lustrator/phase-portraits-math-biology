@@ -10,13 +10,18 @@ void Solver::set_file_name_to_save_charts_data(std::string file_name) { file_nam
 
 std::string Solver::get_file_name_to_save_charts_data() { return file_name_to_save_charts_data; };
 
+/* SolverMultistep */
+
+SolverMultistep::SolverMultistep(std::string value_directory_charts_data) : Solver(value_directory_charts_data) {};
+
 /* RK2 */
 
 SolverRK2::SolverRK2(std::string value_directory_charts_data) : Solver(value_directory_charts_data) {};
 
-SystemState SolverRK2::step(Model &model, SystemState current_state, double current_t, double h) {
+SystemState SolverRK2::step(Model &model, SystemState *required_states, double current_t, double h) {
   
     SystemState k1, k2;
+    SystemState current_state = required_states[0];
 
     k1 = h*model.f(current_t, current_state);
     k2 = h*model.f(current_t + 0.5, current_state + 0.5*k1);
@@ -27,32 +32,85 @@ SystemState SolverRK2::step(Model &model, SystemState current_state, double curr
 
 void SolverRK2::solve(Model &model, double t_start, double t_end, double h) {
 
-    int count_of_steps;
-    int i;
+    int count_of_points = abs(t_end - t_start) / abs(h) + 1;
+    int n;
 
     double current_t  = t_start;
 
-    SystemState k1, k2;
-
-    SystemState current_state = model.get_starting_condition();
+    SystemState *states = new SystemState[count_of_points];
 
     std::ofstream out_file(directory_charts_data + "/" + file_name_to_save_charts_data);
 
-    count_of_steps = abs(t_end - t_start) / abs(h) + 1;
 
-    out_file << t_start << " " << current_state;
+    states[0] = model.get_starting_condition();
 
-    for (i=1; i<count_of_steps; i++) {
+    for (n=0; n<count_of_points-1; n++) {
 
-        current_state = step(model, current_state, current_t, h);
-
-       current_state = (current_state + k2);
+        states[n+1] = step(model, states+n, current_t, h);
 
         current_t += h;
 
-        out_file << current_t << " " << current_state;
-
     }
+
+    for (n=0; n<count_of_points; n++) { out_file << t_start+h*n << " " << states[n]; }
+
+};
+
+/* SolverAdamsBushforte */
+
+SolverAdamsBushforte::SolverAdamsBushforte(std::string value_directory_charts_data) : SolverMultistep(value_directory_charts_data) {};
+
+void SolverAdamsBushforte::find_first_steps(Model &model, SystemState *states, double t_start, double h) {
+
+    int n;
+
+    SolverRK2 solver_rk2(directory_charts_data);
+
+    states[0] = model.get_starting_condition();
+    for (n=0; n<3; n++) states[n+1] = solver_rk2.step(model, states+n, t_start + h*n, h);
+
+};
+
+SystemState SolverAdamsBushforte::step(Model &model, SystemState *required_states, double current_t, double h) {
+
+    SystemState f_current, f_prev, f_prev_prev, f_prev_prev_prev;
+    SystemState new_state;
+
+    f_current = model.f(current_t, required_states[0]);
+    f_prev = model.f(current_t-h, (required_states-1)[0]);
+    f_prev_prev = model.f(current_t-h*2, (required_states-2)[0]);
+    f_prev_prev_prev = model.f(current_t-h*3, (required_states-3)[0]);
+
+    new_state = required_states[0] + (h/24)*(55*f_current - 59*f_prev + 37*f_prev_prev - 9*f_prev_prev_prev);
+
+    return new_state;
 
 
 };
+
+void SolverAdamsBushforte::solve(Model &model, double t_start, double t_end, double h) {
+
+    int count_of_points = abs(t_end - t_start) / abs(h) + 1;
+    int n;
+
+    double current_t  = t_start;
+
+    SystemState *states = new SystemState[count_of_points];
+
+    std::ofstream out_file(directory_charts_data + "/" + file_name_to_save_charts_data);
+
+
+    find_first_steps(model, states, t_start, h);
+
+    for (n=3; n<count_of_points-1; n++) {
+
+        states[n+1] = step(model, states+n, current_t, h);
+
+        current_t += h;
+
+    }
+
+    for (n=0; n<count_of_points; n++) { out_file << t_start+h*n << " " << states[n]; }
+
+
+}

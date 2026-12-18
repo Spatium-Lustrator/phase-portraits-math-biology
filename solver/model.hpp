@@ -13,6 +13,8 @@ struct SystemState {
 
 SystemState operator+(const SystemState &state_first, const SystemState &state_second);
 
+SystemState operator-(const SystemState &state_first, const SystemState &state_second);
+
 SystemState operator*(double value, const SystemState &state);
 
 std::ostream& operator<<(std::ostream &out, SystemState &s);

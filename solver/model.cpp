@@ -12,6 +12,12 @@ SystemState operator+(const SystemState &state_first, const SystemState &state_s
 
 };
 
+SystemState operator-(const SystemState &state_first, const SystemState &state_second) {
+
+    return SystemState(state_first.u - state_second.u, state_first.v - state_second.v);
+
+};
+
 SystemState operator*(double value, const SystemState &state) {
 
     return SystemState(state.u*value, state.v*value);

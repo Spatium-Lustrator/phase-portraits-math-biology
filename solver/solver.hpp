@@ -10,7 +10,7 @@ protected:
 
     // virtual SystemState step(SystemState (*f)(double t, SystemState state), SystemState current_state, double current_t, double h) = 0;
 
-    virtual SystemState step(Model &model, SystemState current_state, double current_t, double h) = 0;
+    virtual SystemState step(Model &model, SystemState *required_states, double current_t, double h) = 0;
 
 public:
 
@@ -26,18 +26,19 @@ public:
 
 };
 
-// class SolverMultistep: Solver {
+class SolverMultistep: public Solver {
 
-// protected:
+protected:
 
-//     SystemState step(Model &model, SystemState current_state, double current_t, double h) override;
+    // SystemState step(Model &model, SystemState current_state, double current_t, double h) override;
 
-//     void find_first_steps(Model model, double t_start, double h);
+    virtual void find_first_steps(Model &model, SystemState *states, double t_start, double h) = 0;
 
-// public:
+public:
 
+    SolverMultistep(std::string value_directory_charts_data);
 
-// };
+};
 
 
 class SolverRK2: public Solver {
@@ -46,29 +47,38 @@ protected:
 
     // SystemState step(SystemState (*f)(double t, SystemState state), SystemState current_state, double current_t, double h) override;
 
-    SystemState step(Model &model, SystemState current_state, double current_t, double h) override;
+    SystemState step(Model &model, SystemState *required_states, double current_t, double h) override;
 
 public:
 
     SolverRK2(std::string value_directory_charts_data);
 
+    SolverRK2();
+
     void solve(Model &model, double t_start, double t_end, double h) override;
+
+    friend class SolverAdamsBushforte;
 
 };
 
-// class SolverAdamsBushforte: public SolverMultistep, protected SolverRK2 {
+class SolverAdamsBushforte: public SolverMultistep {
 
-// protected:
+protected:
 
-//     //SystemState step(SystemState (*f)(double t, SystemState state), SystemState current_state, double current_t,double h) override;
+    //SystemState step(SystemState (*f)(double t, SystemState state), SystemState current_state, double current_t,double h) override;
 
-//     SystemState step(Model &model, SystemState current_state, double current_t,double h) override;
+    void find_first_steps(Model &model, SystemState *states, double t_start, double h) override;
+    
+    SystemState step(Model &model, SystemState *required_states, double current_t, double h) override;
 
-// public:
 
-//     void solve(Model &model, double t_start, double t_end, double h) override;
+public:
 
-// };
+    SolverAdamsBushforte(std::string value_directory_charts_data);
+
+    void solve(Model &model, double t_start, double t_end, double h) override;
+
+};
 
 // class SolverAdamsMoultone: public SolverMultistep, protected SolverRK2{
 
