@@ -7,11 +7,11 @@ struct SystemState {
 
     SystemState(double value_u, double value_v);
 
-    SystemState operator*(double value);
-
-    SystemState operator+(SystemState &other);
-
 };
+
+SystemState operator+(const SystemState &state_first, const SystemState &state_second);
+
+SystemState operator*(double value, const SystemState &state);
 
 class Model {
 

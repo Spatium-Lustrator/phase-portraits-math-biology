@@ -8,7 +8,7 @@ protected:
     std::string directory_charts_data;
     std::string file_name_to_save_charts_data;
 
-    virtual SystemState step(SystemState (*f)(SystemState state), SystemState current_state, double h) = 0;
+    virtual SystemState step(SystemState (*f)(double t, SystemState state), SystemState current_state, double h) = 0;
 
 public:
 
@@ -40,7 +40,7 @@ class SolverRK2: protected Solver {
 
 protected:
 
-    SystemState step(SystemState (*f)(SystemState state), SystemState current_state, double h) override;
+    SystemState step(SystemState (*f)(double t, SystemState state), SystemState current_state, double h) override;
 
 public:
 
@@ -54,7 +54,7 @@ class SolverAdamsBushforte: protected SolverMultistep, protected SolverRK2 {
 
 protected:
 
-    SystemState step(SystemState (*f)(SystemState state), SystemState current_state, double h) override;
+    SystemState step(SystemState (*f)(double t, SystemState state), SystemState current_state, double h) override;
 
 public:
 
@@ -66,7 +66,7 @@ class SolverAdamsMoultone: protected SolverMultistep, protected SolverRK2{
 
 protected:
 
-    SystemState step(SystemState (*f)(SystemState state), SystemState current_state, double h) override;
+    SystemState step(SystemState (*f)(double t, SystemState state), SystemState current_state, double h) override;
 
 public:
 

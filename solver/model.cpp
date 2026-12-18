@@ -6,15 +6,15 @@ SystemState::SystemState() : u(0.0), v(0.0) {};
 
 SystemState::SystemState(double value_u, double value_v) : u(value_u), v(value_v) {};
 
-SystemState SystemState::operator*(double value) {
+SystemState operator+(const SystemState &state_first, const SystemState &state_second) {
 
-    return SystemState(u*value, v*value);
+    return SystemState(state_first.u + state_second.u, state_first.v + state_second.v);
 
 };
 
-SystemState SystemState::operator+(SystemState &other) {
+SystemState operator*(double value, const SystemState &state) {
 
-    return SystemState(u+other.u, v+other.v);
+    return SystemState(state.u*value, state.v*value);
 
 };
 
