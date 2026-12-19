@@ -18,7 +18,7 @@ int main(int argc, char** argv) {
     mdl->set_gamma(4.2);
     mdl->set_starting_condition(SystemState(0.2, 0.3));
 
-    slv.solve(*mdl, 0, 2, 0.02);
+    slv.solve(*mdl, 0, 15, 0.02);
 
     return 0;
 }
