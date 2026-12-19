@@ -114,3 +114,64 @@ void SolverAdamsBushforte::solve(Model &model, double t_start, double t_end, dou
 
 
 }
+
+/* SolverAdamsMoultone */
+
+SolverAdamsMoultone::SolverAdamsMoultone(std::string value_directory_charts_data) : SolverMultistep(value_directory_charts_data) {};
+
+void SolverAdamsMoultone::find_first_steps(Model &model, SystemState *states, double t_start, double h) {
+
+    int n;
+
+    SolverRK2 solver_rk2(directory_charts_data);
+
+    states[0] = model.get_starting_condition();
+    states[1] = solver_rk2.step(model, states, t_start, h);
+
+};
+
+SystemState SolverAdamsMoultone::step(Model &model, SystemState *required_states, double current_t, double h) {
+
+    SystemState f_current, f_prev, f_next;
+    SystemState p;
+    SystemState new_state;
+
+    SolverRK2 solver_rk2(directory_charts_data);
+
+    p = solver_rk2.step(model, required_states, current_t, h);
+
+    f_current = model.f(current_t, required_states[0]);
+    f_prev = model.f(current_t - h, (required_states-1)[0]);
+    f_next = model.f(current_t+h, p);
+
+    new_state = required_states[0] + (h/12)*(5*f_next + 8*f_current - f_prev);
+
+    return new_state;
+
+};
+
+void SolverAdamsMoultone::solve(Model &model, double t_start, double t_end, double h) {
+
+    int count_of_points = abs(t_end - t_start) / abs(h) + 1;
+    int n;
+
+    double current_t  = t_start;
+
+    SystemState *states = new SystemState[count_of_points];
+
+    std::ofstream out_file(directory_charts_data + "/" + file_name_to_save_charts_data);
+
+
+    find_first_steps(model, states, t_start, h);
+
+    for (n=1; n<count_of_points-1; n++) {
+
+        states[n+1] = step(model, states+n, current_t, h);
+
+        current_t += h;
+
+    }
+
+    for (n=0; n<count_of_points; n++) { out_file << t_start+h*n << " " << states[n]; }
+
+};

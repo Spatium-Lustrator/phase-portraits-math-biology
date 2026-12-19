@@ -58,6 +58,7 @@ public:
     void solve(Model &model, double t_start, double t_end, double h) override;
 
     friend class SolverAdamsBushforte;
+    friend class SolverAdamsMoultone;
 
 };
 
@@ -80,18 +81,22 @@ public:
 
 };
 
-// class SolverAdamsMoultone: public SolverMultistep, protected SolverRK2{
+class SolverAdamsMoultone: public SolverMultistep {
 
-// protected:
+protected:
 
-//     // SystemState step(SystemState (*f)(double t, SystemState state), SystemState current_state, double current_t, double h) override;
-//     SystemState step(Model &model, SystemState current_state, double current_t,double h) override;
+    // SystemState step(SystemState (*f)(double t, SystemState state), SystemState current_state, double current_t, double h) override;
+    void find_first_steps(Model &model, SystemState *states, double t_start, double h) override;
 
-// public:
+    SystemState step(Model &model, SystemState *required_states, double current_t,double h) override;
 
-//     void solve(Model &model, double t_start, double t_end, double h) override;
+public:
 
-// };
+    SolverAdamsMoultone(std::string value_directory_charts_data);
+
+    void solve(Model &model, double t_start, double t_end, double h) override;
+
+};
 
 // class SolverCubicSpline: public Solver {
 
