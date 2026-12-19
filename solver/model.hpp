@@ -75,7 +75,7 @@ public:
 
 };
 
-class GauseCompetition: public Model {
+class ModelGauseCompetition: public Model {
 
 protected:
 
@@ -96,3 +96,7 @@ public:
     SystemState f(double t, SystemState state) override;
 
 };
+
+class ModelFibonacci {};
+
+class ModelNicholsonBailey {};

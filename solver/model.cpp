@@ -84,23 +84,23 @@ SystemState ModelLotkeVolterraCompetition::f(double t, SystemState state) {
 
 };
 
-/* GauseCompetition */
+/* ModelGauseCompetition */
 
-double GauseCompetition::get_alpha() { return alpha; };
+double ModelGauseCompetition::get_alpha() { return alpha; };
 
-double GauseCompetition::get_beta() { return beta; };
+double ModelGauseCompetition::get_beta() { return beta; };
 
-double GauseCompetition::get_gamma() { return gamma; };
-
-
-void GauseCompetition::set_alpha(double new_value_alpha) { alpha = new_value_alpha; };
-
-void GauseCompetition::set_beta(double new_value_beta) { beta = new_value_beta; };
-
-void GauseCompetition::set_gamma(double new_value_gamma) { gamma = new_value_gamma; };
+double ModelGauseCompetition::get_gamma() { return gamma; };
 
 
-SystemState GauseCompetition::f(double t, SystemState state) {
+void ModelGauseCompetition::set_alpha(double new_value_alpha) { alpha = new_value_alpha; };
+
+void ModelGauseCompetition::set_beta(double new_value_beta) { beta = new_value_beta; };
+
+void ModelGauseCompetition::set_gamma(double new_value_gamma) { gamma = new_value_gamma; };
+
+
+SystemState ModelGauseCompetition::f(double t, SystemState state) {
 
     double u_new = state.u*(1 - alpha*(state.u) - state.v);
     double v_new = (state.v)*(gamma - beta*state.v - state.u);
