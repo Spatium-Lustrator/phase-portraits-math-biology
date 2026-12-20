@@ -1,3 +1,5 @@
+#include <cmath>
+
 #include "model.hpp"
 
 /* SystemState */
@@ -40,7 +42,9 @@ void Model::set_starting_condition(SystemState new_value_starting_condition) { s
 
 /* ModelLotkeVolterraBasic */
 
-ModelLotkeVolterraBasic::ModelLotkeVolterraBasic() : gamma(0.0) {};
+ModelLotkeVolterraBasic::ModelLotkeVolterraBasic() : gamma(0.2) {};
+
+ModelLotkeVolterraBasic::ModelLotkeVolterraBasic(double value_gamma) : gamma(value_gamma) {}; // TODO: throw ecxeption when incorrect value passed (<= 0)
 
 double ModelLotkeVolterraBasic::get_gamma() { return gamma; };
 
@@ -58,6 +62,10 @@ SystemState ModelLotkeVolterraBasic::f(double t, SystemState state) {
 };
 
 /* ModelLotkeVolterraCompetition */
+
+ModelLotkeVolterraCompetition::ModelLotkeVolterraCompetition(): alpha(0.2), beta(0.2), gamma(0.2) {};
+
+ModelLotkeVolterraCompetition::ModelLotkeVolterraCompetition(double value_alpha, double value_beta, double value_gamma) : alpha(value_alpha), beta(value_beta), gamma(value_gamma) {};
 
 double ModelLotkeVolterraCompetition::get_alpha() { return alpha; };
 
@@ -86,6 +94,10 @@ SystemState ModelLotkeVolterraCompetition::f(double t, SystemState state) {
 
 /* ModelGauseCompetition */
 
+ModelGauseCompetition::ModelGauseCompetition() : alpha(0.2), beta(0.2), gamma(0.2) {};
+
+ModelGauseCompetition::ModelGauseCompetition(double value_alpha, double value_beta, double value_gamma) : alpha(value_alpha), beta(value_beta), gamma(value_gamma) {};
+
 double ModelGauseCompetition::get_alpha() { return alpha; };
 
 double ModelGauseCompetition::get_beta() { return beta; };
@@ -111,3 +123,39 @@ SystemState ModelGauseCompetition::f(double t, SystemState state) {
 
 };
 
+/* ModelFibonacci */
+
+ModelFibonacci::ModelFibonacci() {};
+
+SystemState ModelFibonacci::f(double t, SystemState state) {
+
+    SystemState new_state(state.v, state.u + state.v);
+
+    return new_state;
+
+};
+
+/* ModelNicholsonBailey */
+
+// alpha > 0, r > 1 !!!!!
+
+ModelNicholsonBailey::ModelNicholsonBailey() : alpha(0.2), r(1.2) {};
+
+ModelNicholsonBailey::ModelNicholsonBailey(double value_alpha, double value_r) : alpha(value_alpha), r(value_r) {};
+
+void ModelNicholsonBailey::set_alpha(double value_alpha) { alpha = value_alpha; };
+
+void ModelNicholsonBailey::set_r(double value_r) { r = value_r; };
+
+
+double ModelNicholsonBailey::get_alpha() { return alpha; };
+
+double ModelNicholsonBailey::get_r() { return r; };
+
+SystemState ModelNicholsonBailey::f(double t, SystemState state) {
+
+    SystemState new_state(r*state.u*exp(-alpha*state.v), state.u*(1 - exp(-alpha*state.v)));
+
+    return new_state;
+
+};

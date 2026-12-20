@@ -45,6 +45,8 @@ public:
 
     ModelLotkeVolterraBasic();
 
+    ModelLotkeVolterraBasic(double value_gamma);
+
     double get_gamma();
 
     void set_gamma(double new_value_gamma);
@@ -62,6 +64,10 @@ protected:
     double gamma;
 
 public:
+
+    ModelLotkeVolterraCompetition();
+
+    ModelLotkeVolterraCompetition(double value_alpha, double value_beta, double value_gamma);
 
     double get_alpha();
     double get_beta();
@@ -85,6 +91,10 @@ protected:
 
 public:
 
+    ModelGauseCompetition();
+
+    ModelGauseCompetition(double value_alpha, double value_beta, double value_gamma);
+
     double get_alpha();
     double get_beta();
     double get_gamma();
@@ -97,6 +107,42 @@ public:
 
 };
 
-class ModelFibonacci {};
+class ModelFibonacci: public Model {
 
-class ModelNicholsonBailey {};
+protected:
+
+public:
+
+    ModelFibonacci();
+
+    SystemState f(double t, SystemState state) override;
+
+};
+
+class ModelNicholsonBailey: public Model {
+
+protected:
+
+    double alpha;
+    double r;
+
+public:
+
+    ModelNicholsonBailey();
+
+    ModelNicholsonBailey(double value_alpha, double value_r);
+
+
+    void set_alpha(double value_alpha);
+
+    void set_r(double value_r);
+
+    
+    double get_alpha();
+
+    double get_r();
+
+
+    SystemState f(double t, SystemState state) override;
+
+};
