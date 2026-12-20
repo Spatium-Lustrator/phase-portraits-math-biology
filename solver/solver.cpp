@@ -10,6 +10,41 @@ void Solver::set_file_name_to_save_charts_data(std::string file_name) { file_nam
 
 std::string Solver::get_file_name_to_save_charts_data() { return file_name_to_save_charts_data; };
 
+/* SolverDiscrete */
+
+SolverDiscrete::SolverDiscrete(std::string value_directory_charts_data) : Solver(value_directory_charts_data) {};
+
+SystemState SolverDiscrete::step(Model &model, SystemState *required_states, double current_t, double h) {
+
+    return model.f(current_t, required_states[0]);
+
+};
+
+void SolverDiscrete::solve(Model &model, double t_start, double t_end, double h) {
+
+    int count_of_points = abs(t_end - t_start) / abs(h) + 1;
+    int n;
+
+    double current_t  = t_start;
+
+    SystemState *states = new SystemState[count_of_points];
+
+    std::ofstream out_file(directory_charts_data + "/" + file_name_to_save_charts_data);
+
+
+    states[0] = model.get_starting_condition();
+
+    for (n=0; n<count_of_points-1; n++) { 
+        
+        states[n+1] = step(model, states+n, current_t, h);    
+        current_t += h;
+
+    }
+
+    for (n=0; n<count_of_points; n++) { out_file << t_start+h*n << " " << states[n]; }
+
+};
+
 /* SolverMultistep */
 
 SolverMultistep::SolverMultistep(std::string value_directory_charts_data) : Solver(value_directory_charts_data) {};

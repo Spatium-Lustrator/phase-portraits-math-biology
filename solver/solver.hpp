@@ -26,6 +26,20 @@ public:
 
 };
 
+class SolverDiscrete: public Solver {
+
+protected:
+
+    SystemState step(Model &model, SystemState *required_states, double current_t, double h) override;
+
+public:
+
+    SolverDiscrete(std::string value_directory_charts_data);
+
+    void solve(Model &model, double t_start, double t_end, double h) override;
+
+};
+
 class SolverMultistep: public Solver {
 
 protected:
