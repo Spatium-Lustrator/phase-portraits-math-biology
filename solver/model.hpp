@@ -133,9 +133,9 @@ public:
     ModelNicholsonBailey(double value_alpha, double value_r);
 
 
-    void set_alpha(double value_alpha);
+    void set_alpha(double new_value_alpha);
 
-    void set_r(double value_r);
+    void set_r(double new_value_r);
 
     
     double get_alpha();
