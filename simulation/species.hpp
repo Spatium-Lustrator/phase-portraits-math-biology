@@ -30,19 +30,19 @@ protected:
 
 public: 
 
-    virtual double get_current_speed();
+    virtual double get_current_speed() = 0;
 
     double get_food_chain_priority();
 
-    Species reproduce();
+    virtual void reproduce() = 0;
 
-    virtual void move();
+    virtual void move() = 0;
 
-    virtual void eat();
+    virtual void eat() = 0;
 
 };
 
-class SpeciesAutotroph: protected Species {
+class SpeciesAutotroph: public Species {
     
 protected:
 
@@ -50,15 +50,21 @@ protected:
 
 public:
 
+    void set_current_deliciousness_per_age(double new_value_deliciousness_per_age);
+
     double get_current_deliciousness();
+
+    double get_current_speed() override;
 
     void move() override;
 
     void eat() override;
 
+    void reproduce() override;
+
 };
 
-class SpeciesPredator: protected Species {
+class SpeciesPredator: public Species {
 
 protected:
 
@@ -70,5 +76,9 @@ public:
     void move() override;
 
     void eat() override;
+
+    void reproduce() override;
+
+    double get_current_speed() override;
 
 };

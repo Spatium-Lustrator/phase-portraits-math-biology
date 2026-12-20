@@ -1,4 +1,5 @@
 #include <fstream>
+#include "error/error.hpp"
 
 struct SystemState {
     

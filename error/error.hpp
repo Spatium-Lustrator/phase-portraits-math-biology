@@ -1,6 +1,5 @@
 #include <string>
 #include <fstream>
-#include <typeinfo>
 
 class Error: std::exception {
 
@@ -11,6 +10,8 @@ protected:
 public:
 
     Error();
+
+    const char* what() const noexcept override;
 
 };
 
@@ -25,6 +26,8 @@ public:
     ErrorModel();
 
     ErrorModel(const char *value_name_model);
+
+    const char* what() const noexcept override;
 
 };
 
@@ -48,22 +51,22 @@ public:
 
 };
 
-class ErrorSolver: protected Error {
+// class ErrorSolver: protected Error {
 
-protected:
+// protected:
 
-    // const char *
+//     // const char *
 
-};
+// };
 
-class ErrorPresenter: protected Error {
+// class ErrorPresenter: protected Error {
 
-};
+// };
 
-class ErrorSimulation: protected Error {
+// class ErrorSimulation: protected Error {
 
-};
+// };
 
-class ErrorSimulationTooManyObjects: protected ErrorSimulation {
+// class ErrorSimulationTooManyObjects: protected ErrorSimulation {
 
-};
+// };

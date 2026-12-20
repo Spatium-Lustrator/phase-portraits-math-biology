@@ -19,6 +19,8 @@ protected:
     SpeciesAutotroph *species_autotroph[1000]; // TODO: Добавить возможность создания кучи видов каждого типа, а не по одному для каждого
     SpeciesPredator *species_predator[1000];
 
+    
+
     double calculate_predator_max_hunger(double maltus_koef, int start_count_of_predators);
 
     void save_current_state();
@@ -28,7 +30,9 @@ protected:
 
 public:
 
-    Simulation(int value_count_of_species_autotroph, int count_of_species_predator);
+    Simulation();
+
+    Simulation(std::string value_directory_system_data, std::string value_file_name_to_save_system_data, int value_count_of_species_autotroph, int value_count_of_species_predator);
 
     ~Simulation();
 

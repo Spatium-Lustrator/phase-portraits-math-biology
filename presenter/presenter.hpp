@@ -1,16 +1,18 @@
-#include "simulation.hpp"
+#include "simulation/simulation.hpp"
 
 class Presenter {
 
 protected:
 
-    Simulation system;
+    // Simulation system;
 
 public:
 
     Presenter();
 
     ~Presenter();
+
+    void start_main_loop();
 
     void on_click_show_phase_portrait_continous();
 

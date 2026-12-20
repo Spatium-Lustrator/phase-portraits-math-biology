@@ -1,18 +1,24 @@
-#include <error.hpp>
-
-
+#include "error.hpp"
 
 /* Error */
 
 Error::Error() : message("Some exception idk") {};
 
-Error::Error() {};
+// Error::Error() {};
+
+const char* Error::what() const noexcept { return message.c_str(); };
 
 /* ErrorModel */
 
 ErrorModel::ErrorModel() : name_model("Unknown") {};
 
 ErrorModel::ErrorModel(const char *value_name_model) : name_model(value_name_model) {};
+
+const char* ErrorModel::what() const noexcept {
+
+    return message.c_str();
+
+}
 
 /* ErrorModelInvalidParameter */
 
