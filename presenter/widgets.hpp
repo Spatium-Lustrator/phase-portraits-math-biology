@@ -1,5 +1,16 @@
 #include <SFML/Graphics.hpp>
 
+// #include "solver/solver.hpp"
+
+struct ChartPoint {
+
+    double x;
+    double y;
+
+    ChartPoint(double value_x, double value_y);
+
+};
+
 class Widget: public sf::Drawable {
 
 protected:
@@ -83,6 +94,27 @@ public:
     void add_character(char symbol);
 
     void remove_character();
+
+    double get_parameter_value();
+
+};
+
+class PhasePortraitArea: public Widget {
+
+protected:
+
+    sf::RectangleShape *phase_portrait_area_outline;
+    
+    // sf::
+
+
+public:
+
+    PhasePortraitArea(sf::Vector2f size, sf::Vector2f position);
+
+    void draw(sf::RenderTarget& target, sf::RenderStates states) const override;
+
+    sf::VertexArray show_trajectory(std::string file_name);
 
 
 

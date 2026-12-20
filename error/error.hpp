@@ -47,7 +47,7 @@ public:
 
     ErrorModelInvalidParameter(const char *value_name_model, const char *value_name_parameter, double value_value_passed, double value_correct_bottom_edge);
 
-    const char* what() const noexcept override;
+    // const char* what() const noexcept override;
 
 };
 
@@ -59,9 +59,21 @@ public:
 
 // };
 
-// class ErrorPresenter: protected Error {
+// class ErrorPresenter: public Error {
+
+// public:
+
+//     // const char* what() const noexcept override;
 
 // };
+
+class ErrorPresenterNoParameter: public Error {
+
+public:
+
+    ErrorPresenterNoParameter();
+
+};
 
 // class ErrorSimulation: protected Error {
 

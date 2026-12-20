@@ -1,4 +1,6 @@
-#include "simulation/simulation.hpp"
+// #include "simulation/simulation.hpp"
+#include "presenter/widgets.hpp"
+// #include "solver/solver.hpp"
 
 class Presenter {
 
@@ -14,7 +16,7 @@ public:
 
     void start_main_loop();
 
-    void on_click_show_phase_portrait_continous();
+    void on_click_show_phase_portrait_continous(std::string name_output_file, double gamma);
 
     void on_click_show_phase_portrait_simulation();
 

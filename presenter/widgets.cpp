@@ -1,6 +1,10 @@
 #include <iostream>
+#include <fstream>
 
 #include "widgets.hpp"
+
+/* ChartPoint */
+ChartPoint::ChartPoint(double value_x, double value_y) : x(value_x), y(value_y) {};
 
 /* Widget */
 
@@ -100,6 +104,12 @@ InputTextBox::InputTextBox(sf::Vector2f size, sf::Vector2f position, sf::Font &f
 
 };
 
+double InputTextBox::get_parameter_value() {
+
+    return stod(std::string(input_text_box_text->getString()));
+
+}
+
 void InputTextBox::draw(sf::RenderTarget& target, sf::RenderStates states) const {
 
     target.draw(*input_text_box_outline);
@@ -125,3 +135,55 @@ void InputTextBox::remove_character() {
     input_text_box_text->setString(new_string);
 
 };
+
+/* PhasePortraitArea */
+
+PhasePortraitArea::PhasePortraitArea(sf::Vector2f size, sf::Vector2f position) : Widget(position.x, position.y, position.x + size.x, position.y + size.y) {
+
+    phase_portrait_area_outline = new sf::RectangleShape(size);
+    phase_portrait_area_outline->setPosition(position);
+    phase_portrait_area_outline->setOutlineColor(sf::Color(255, 196, 0));
+    phase_portrait_area_outline->setFillColor(sf::Color(0,0,0));
+    phase_portrait_area_outline->setOutlineThickness(3.0);
+
+};
+
+void PhasePortraitArea::draw(sf::RenderTarget& target, sf::RenderStates states) const {
+
+    target.draw(*phase_portrait_area_outline);
+
+}
+
+sf::VertexArray PhasePortraitArea::show_trajectory(std::string file_name) {
+
+    int n;
+
+    double current_t, current_u, current_v;
+
+    double x0 = x1 + (phase_portrait_area_outline->getSize().x / 2);
+    double y0 = y1 + (phase_portrait_area_outline->getSize().y / 2);
+
+    sf::VertexArray points(sf::PrimitiveType::LineStrip);
+    
+    std::vector<ChartPoint> data;
+
+    std::ifstream in(file_name);
+
+    while (in >> current_t >> current_u >> current_v) { data.push_back(ChartPoint(current_u*10, current_v*10)); }
+    
+    points.resize(data.size());
+
+    std::cout << points.getVertexCount() << std::endl;
+
+    for (n=0; n<data.size(); n++) {
+
+        std::cout << n << std::endl;
+        points[n] = sf::Vertex(sf::Vector2f(x0 + data[n].x, y0 - data[n].y), sf::Color(255, 196, 0));
+    
+    };
+
+    std::cout << points.operator[](0).position.x << " " << points.operator[](0).position.y;
+
+    return points;
+
+}

@@ -30,8 +30,16 @@ ErrorModelInvalidParameter::ErrorModelInvalidParameter(const char *value_name_mo
 
 };
 
-const char* ErrorModelInvalidParameter::what() const noexcept {
+// const char* ErrorModelInvalidParameter::what() const noexcept {
 
-    return message.c_str();
+//     return message.c_str();
 
-};
+// };
+
+/* ErrorPresenterNoParameter */
+
+ErrorPresenterNoParameter::ErrorPresenterNoParameter() {
+
+    message = "Pleeeeeaaaaase make sure you filled all required textboxes for this model";
+
+}

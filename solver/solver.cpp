@@ -2,6 +2,10 @@
 
 #include <math.h>
 
+/* Solution */
+
+Solution::Solution(SystemState *value_states, int value_count_of_states) : states(value_states), count_of_states(value_count_of_states) {};
+
 /* Solver */
 
 Solver::Solver(std::string value_directory_charts_data) : directory_charts_data(value_directory_charts_data) {};
@@ -20,7 +24,7 @@ SystemState SolverDiscrete::step(Model &model, SystemState *required_states, dou
 
 };
 
-void SolverDiscrete::solve(Model &model, double t_start, double t_end, double h) {
+Solution SolverDiscrete::solve(Model &model, double t_start, double t_end, double h) {
 
     int count_of_points = abs(t_end - t_start) / abs(h) + 1;
     int n;
@@ -41,7 +45,7 @@ void SolverDiscrete::solve(Model &model, double t_start, double t_end, double h)
 
     }
 
-    for (n=0; n<count_of_points; n++) { out_file << t_start+h*n << " " << states[n]; }
+    return Solution(states, count_of_points);
 
 };
 
@@ -65,7 +69,7 @@ SystemState SolverRK2::step(Model &model, SystemState *required_states, double c
 
 };
 
-void SolverRK2::solve(Model &model, double t_start, double t_end, double h) {
+Solution SolverRK2::solve(Model &model, double t_start, double t_end, double h) {
 
     int count_of_points = abs(t_end - t_start) / abs(h) + 1;
     int n;
@@ -88,6 +92,8 @@ void SolverRK2::solve(Model &model, double t_start, double t_end, double h) {
     }
 
     for (n=0; n<count_of_points; n++) { out_file << t_start+h*n << " " << states[n]; }
+
+    return Solution(states, count_of_points);
 
 };
 
@@ -123,7 +129,7 @@ SystemState SolverAdamsBushforte::step(Model &model, SystemState *required_state
 
 };
 
-void SolverAdamsBushforte::solve(Model &model, double t_start, double t_end, double h) {
+Solution SolverAdamsBushforte::solve(Model &model, double t_start, double t_end, double h) {
 
     int count_of_points = abs(t_end - t_start) / abs(h) + 1;
     int n;
@@ -146,6 +152,8 @@ void SolverAdamsBushforte::solve(Model &model, double t_start, double t_end, dou
     }
 
     for (n=0; n<count_of_points; n++) { out_file << t_start+h*n << " " << states[n]; }
+
+    return Solution(states, count_of_points);
 
 
 }
@@ -185,7 +193,7 @@ SystemState SolverAdamsMoultone::step(Model &model, SystemState *required_states
 
 };
 
-void SolverAdamsMoultone::solve(Model &model, double t_start, double t_end, double h) {
+Solution SolverAdamsMoultone::solve(Model &model, double t_start, double t_end, double h) {
 
     int count_of_points = abs(t_end - t_start) / abs(h) + 1;
     int n;
@@ -208,5 +216,7 @@ void SolverAdamsMoultone::solve(Model &model, double t_start, double t_end, doub
     }
 
     for (n=0; n<count_of_points; n++) { out_file << t_start+h*n << " " << states[n]; }
+
+    return Solution(states, count_of_points);
 
 };

@@ -1,6 +1,16 @@
 #include <fstream>
 #include <solver/model.hpp>
 
+struct Solution {
+
+    SystemState *states;
+
+    int count_of_states;
+
+    Solution(SystemState *value_states, int value_count_of_states);
+
+};
+
 class Solver {
 
 protected:
@@ -22,7 +32,7 @@ public:
 
     void set_file_name_to_save_charts_data(std::string file_name);
 
-    virtual void solve(Model &model, double t_start, double t_end, double h) = 0;
+    virtual Solution solve(Model &model, double t_start, double t_end, double h) = 0;
 
 };
 
@@ -36,7 +46,7 @@ public:
 
     SolverDiscrete(std::string value_directory_charts_data);
 
-    void solve(Model &model, double t_start, double t_end, double h) override;
+    Solution solve(Model &model, double t_start, double t_end, double h) override;
 
 };
 
@@ -69,7 +79,7 @@ public:
 
     SolverRK2();
 
-    void solve(Model &model, double t_start, double t_end, double h) override;
+    Solution solve(Model &model, double t_start, double t_end, double h) override;
 
     friend class SolverAdamsBushforte;
     friend class SolverAdamsMoultone;
@@ -91,7 +101,7 @@ public:
 
     SolverAdamsBushforte(std::string value_directory_charts_data);
 
-    void solve(Model &model, double t_start, double t_end, double h) override;
+    Solution solve(Model &model, double t_start, double t_end, double h) override;
 
 };
 
@@ -108,7 +118,7 @@ public:
 
     SolverAdamsMoultone(std::string value_directory_charts_data);
 
-    void solve(Model &model, double t_start, double t_end, double h) override;
+    Solution solve(Model &model, double t_start, double t_end, double h) override;
 
 };
 
@@ -121,6 +131,6 @@ public:
 
 // public:
 
-//     void solve(Model &model, double t_start, double t_end, double h) override;
+//     Solution solve(Model &model, double t_start, double t_end, double h) override;
 
 // };
