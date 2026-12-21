@@ -14,7 +14,19 @@ Presenter::Presenter() {};
 
 Presenter::~Presenter() {};
 
-void Presenter::on_click_show_phase_portrait_continous(std::string name_output_file, double gamma) {
+void Presenter::tweak_text_box(Text &txt, std::string value_string, Vector2f position, Font &font) {
+
+    txt.setFillColor(Color(255, 196, 0));
+    txt.setString(value_string);
+    txt.setPosition(position);
+    txt.setCharacterSize(20);
+    txt.setFont(font);
+
+};
+
+
+
+void Presenter::find_trajectory(std::string name_output_file, double alpha, double beta, double gamma, double start_u, double start_v) {
 
     SolverRK2 solver_rk2("temporary-files/charts_data");
     solver_rk2.set_file_name_to_save_charts_data(name_output_file);
@@ -22,23 +34,21 @@ void Presenter::on_click_show_phase_portrait_continous(std::string name_output_f
     
     ModelLotkeVolterraBasic *mdl = new ModelLotkeVolterraBasic();
     mdl->set_gamma(gamma);
-    mdl->set_starting_condition(SystemState(2.2, 3.3));
+    mdl->set_starting_condition(SystemState(start_u, start_v));
 
     solver_rk2.solve(*mdl, 0, 15, 0.02);
-    // Solution solution =  solver_rk2.solve(*mdl, 0, 15, 0.02);
-    // std::cout << solution.count_of_states << std::endl;
-
-    // return solution;
-
-    // ppa.show_trajectory(window, solution);
-    /* Нужно сначала слизать параметры с окошка, потом передать их в солвер, получить, отрисовать в окошке портрета */
-
 
 }
 
 void Presenter::start_main_loop() {
 
     std::string arr[3] = {"OPTION1", "OPTION2", "OPTION3"};
+
+    int i;
+
+    double alpha, beta, gamma;
+    double start_u, start_v;
+    double koef;
 
     RenderWindow window(VideoMode(1324, 512), "Hello World");
     Event event;
@@ -47,23 +57,34 @@ void Presenter::start_main_loop() {
     
     font.loadFromFile("presenter/font.ttf");
 
-    VertexArray var;
-
-    Button button({100.f, 50.f}, {20.f, 400.f}, font, "Show PP");
-
-    OptionsBox options_box({200.f, 60.f}, {20.f, 20.f}, font, arr, 3);
-
-    InputTextBox input_text_box_first({100.f, 30.f}, {20.f, 160.f}, font);
+    VertexArray trajectories[5];
 
     PhasePortraitArea phase_portrait_area({400.f, 400.f}, {900.f, 50.f});
 
+    Button button({100.f, 50.f}, {400.f, 440.f}, font, "Show PP");
+
+    OptionsBox options_box({200.f, 60.f}, {20.f, 20.f}, font, arr, 3);
+
+    InputTextBox input_text_box_first({130.f, 40.f}, {40.f, 120.f}, font);
+    InputTextBox input_text_box_second({130.f, 40.f}, {40.f, 200.f}, font);
+    InputTextBox input_text_box_third({130.f, 40.f}, {40.f, 280.f}, font);
+    InputTextBox input_text_box_start_condition_u({130.f, 40.f}, {90.f, 360.f}, font);
+    InputTextBox input_text_box_start_condition_v({130.f, 40.f}, {310.f, 360.f}, font);
 
     Text model_name;
-    model_name.setFont(font);
-    model_name.setString("Model name");
-    model_name.setFillColor(sf::Color(255, 196, 0));
-    model_name.setCharacterSize(20);
-    model_name.setPosition({300.f, 300.f});
+    Text param_first;
+    Text param_second;
+    Text param_third;
+    Text start_condition_u;
+    Text start_condition_v;
+
+    tweak_text_box(model_name, "Model name", {300.f, 300.f}, font);
+    tweak_text_box(param_first, "P1", {5.f, 123.f}, font);
+    tweak_text_box(param_second, "P2", {5.f, 203.f}, font);
+    tweak_text_box(param_third, "P3", {5.f, 283.f}, font);
+    tweak_text_box(start_condition_u, "Start u:", {5.f, 363.f}, font);
+    tweak_text_box(start_condition_v, "Start v:", {230.f, 363.f}, font);
+
 
     while (window.isOpen()) {
         
@@ -74,15 +95,21 @@ void Presenter::start_main_loop() {
     
             if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left)) {
             
-                // model_name.setString( (button.check_is_mouse_over(sf::Mouse::getPosition(window).x, sf::Mouse::getPosition(window).y)) ? "1": "0");
                 if (button.check_is_mouse_over(sf::Mouse::getPosition(window).x, sf::Mouse::getPosition(window).y)) {
 
-                    // model_name.setString((input_text_box_first.get_parameter_value()));
-                    // std::cout <<  input_text_box_first.get_parameter_value() << std::endl;
-                    on_click_show_phase_portrait_continous("outt.txt", input_text_box_first.get_parameter_value());
-                    var = phase_portrait_area.show_trajectory("temporary-files/charts_data/outt.txt");
-                    // window.draw(phase_portrait_area.show_trajectory(on_click_show_phase_portrait_continous(input_text_box_first.get_parameter_value())));
-                    // on_click_show_phase_portrait_continous(window, phase_portrait_area, input_text_box_first.get_parameter_value());
+                    alpha = input_text_box_first.get_parameter_value();
+                    beta = input_text_box_second.get_parameter_value();
+                    gamma = input_text_box_third.get_parameter_value();
+
+                    start_u = input_text_box_start_condition_u.get_parameter_value();
+                    start_v = input_text_box_start_condition_v.get_parameter_value();
+
+                    for (i=0, koef = 0.7; i < 5; i++, koef += 0.15) {
+                        
+                        find_trajectory("trajectory_" + std::to_string(i) + ".txt", alpha, beta, gamma, start_u*koef, start_v*koef);
+                        trajectories[i] = phase_portrait_area.form_trajectory("temporary-files/charts_data/trajectory_" + std::to_string(i) + ".txt");
+                    
+                    }
 
                 }
             
@@ -95,25 +122,52 @@ void Presenter::start_main_loop() {
             if(event.type == Event::KeyPressed && event.key.code == Keyboard::Backspace) {
 
                 if (input_text_box_first.check_is_mouse_over(sf::Mouse::getPosition(window).x, sf::Mouse::getPosition(window).y)) input_text_box_first.remove_character();
-
+                if (input_text_box_second.check_is_mouse_over(sf::Mouse::getPosition(window).x, sf::Mouse::getPosition(window).y)) input_text_box_second.remove_character();
+                if (input_text_box_third.check_is_mouse_over(sf::Mouse::getPosition(window).x, sf::Mouse::getPosition(window).y)) input_text_box_third.remove_character();
+                if (input_text_box_start_condition_u.check_is_mouse_over(sf::Mouse::getPosition(window).x, sf::Mouse::getPosition(window).y)) input_text_box_start_condition_u.remove_character();
+                if (input_text_box_start_condition_v.check_is_mouse_over(sf::Mouse::getPosition(window).x, sf::Mouse::getPosition(window).y)) input_text_box_start_condition_v.remove_character();
 
             }
 
             if(event.type == Event::TextEntered && event.text.unicode < 128 && event.text.unicode != 8) {
               
                 if (input_text_box_first.check_is_mouse_over(sf::Mouse::getPosition(window).x, sf::Mouse::getPosition(window).y)) input_text_box_first.add_character(static_cast<char>(event.text.unicode));
+                if (input_text_box_second.check_is_mouse_over(sf::Mouse::getPosition(window).x, sf::Mouse::getPosition(window).y)) input_text_box_second.add_character(static_cast<char>(event.text.unicode));
+                if (input_text_box_third.check_is_mouse_over(sf::Mouse::getPosition(window).x, sf::Mouse::getPosition(window).y)) input_text_box_third.add_character(static_cast<char>(event.text.unicode));
+                if (input_text_box_start_condition_u.check_is_mouse_over(sf::Mouse::getPosition(window).x, sf::Mouse::getPosition(window).y)) input_text_box_start_condition_u.add_character(static_cast<char>(event.text.unicode));
+                if (input_text_box_start_condition_v.check_is_mouse_over(sf::Mouse::getPosition(window).x, sf::Mouse::getPosition(window).y)) input_text_box_start_condition_v.add_character(static_cast<char>(event.text.unicode));
 
             }
         
         }
 
         window.clear();
+
         window.draw(button);
+
         window.draw(options_box);
+
         window.draw(input_text_box_first);
+        window.draw(input_text_box_second);
+        window.draw(input_text_box_third);
+        window.draw(input_text_box_start_condition_u);
+        window.draw(input_text_box_start_condition_v);
+
+        window.draw(param_first);
+        window.draw(param_second);
+        window.draw(param_third);
+        window.draw(start_condition_u);
+        window.draw(start_condition_v);
+
         window.draw(model_name);
+
         window.draw(phase_portrait_area);
-        window.draw(var);
+
+        // window.draw(trajectories[2]);
+
+        for (i=0; i<5; i++) window.draw(trajectories[i]);
+        // window.draw(var);
+
         window.display();
 
     };

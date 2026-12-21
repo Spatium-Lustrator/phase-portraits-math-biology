@@ -114,7 +114,7 @@ public:
 
     void draw(sf::RenderTarget& target, sf::RenderStates states) const override;
 
-    sf::VertexArray show_trajectory(std::string file_name);
+    sf::VertexArray form_trajectory(std::string file_name);
 
 
 

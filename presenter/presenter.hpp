@@ -16,7 +16,11 @@ public:
 
     void start_main_loop();
 
-    void on_click_show_phase_portrait_continous(std::string name_output_file, double gamma);
+    void tweak_text_box(sf::Text &txt, std::string value_string, sf::Vector2f position, sf::Font &font);
+
+    void get_trajectory(std::string name_output_file, std::string name_model, double alpha, double beta, double gamma, double start_u, double start_v);
+
+    void find_trajectory(std::string name_output_file, double alpha, double beta, double gamma, double start_u, double start_v);
 
     void on_click_show_phase_portrait_simulation();
 

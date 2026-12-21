@@ -56,7 +56,7 @@ OptionsBox::OptionsBox(sf::Vector2f size, sf::Vector2f position, sf::Font &font,
     options_box_outline->setOutlineThickness(5.0);
 
     options_box_text = new sf::Text();
-    options_box_text->setPosition(position);
+    options_box_text->setPosition(position.x + 8, position.y+8);
     options_box_text->setString("< | " + options[0] + " | >");
     options_box_text->setFillColor(sf::Color(255, 196, 0));
     options_box_text->setFont(font);
@@ -97,7 +97,6 @@ InputTextBox::InputTextBox(sf::Vector2f size, sf::Vector2f position, sf::Font &f
 
     input_text_box_text = new sf::Text();
     input_text_box_text->setPosition(position);
-    // options_box_text->setString("< | " + options[0] + " | >");
     input_text_box_text->setFillColor(sf::Color(255, 196, 0));
     input_text_box_text->setFont(font);
     input_text_box_text->setCharacterSize(25);
@@ -106,7 +105,9 @@ InputTextBox::InputTextBox(sf::Vector2f size, sf::Vector2f position, sf::Font &f
 
 double InputTextBox::get_parameter_value() {
 
-    return stod(std::string(input_text_box_text->getString()));
+    std::string value_string = std::string(input_text_box_text->getString());
+
+    return (value_string.empty()) ? 0.0 : stod(value_string);
 
 }
 
@@ -154,7 +155,7 @@ void PhasePortraitArea::draw(sf::RenderTarget& target, sf::RenderStates states) 
 
 }
 
-sf::VertexArray PhasePortraitArea::show_trajectory(std::string file_name) {
+sf::VertexArray PhasePortraitArea::form_trajectory(std::string file_name) {
 
     int n;
 
@@ -168,6 +169,8 @@ sf::VertexArray PhasePortraitArea::show_trajectory(std::string file_name) {
     std::vector<ChartPoint> data;
 
     std::ifstream in(file_name);
+
+    std::cout << file_name << std::endl;
 
     while (in >> current_t >> current_u >> current_v) { data.push_back(ChartPoint(current_u*10, current_v*10)); }
     
