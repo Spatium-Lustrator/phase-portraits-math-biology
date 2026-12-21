@@ -45,6 +45,8 @@ Solution SolverDiscrete::solve(Model &model, double t_start, double t_end, doubl
 
     }
 
+    for (n=0; n<count_of_points; n++) { out_file << t_start+h*n << " " << states[n]; }
+
     return Solution(states, count_of_points);
 
 };

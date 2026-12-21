@@ -67,6 +67,8 @@ public:
 
     void draw(sf::RenderTarget& target, sf::RenderStates states) const override;
 
+    std::string get_current_option_string();
+
     void increase_option();
 
     void decrease_option();

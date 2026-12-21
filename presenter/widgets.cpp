@@ -48,6 +48,7 @@ OptionsBox::OptionsBox(sf::Vector2f size, sf::Vector2f position, sf::Font &font,
 
     options = value_options;
     count_of_options = value_count_of_options;
+    current_option = 0;
 
     options_box_outline = new sf::RectangleShape(size);
     options_box_outline->setPosition(position);
@@ -73,15 +74,29 @@ void OptionsBox::draw(sf::RenderTarget& target, sf::RenderStates states) const {
 
 void OptionsBox::increase_option() {
 
-    options_box_text->setString("< | " + options[current_option++ % count_of_options] + " | >");
+    std::cout << current_option << "!!! " << count_of_options << std::endl;
+
+    current_option = (current_option + 1) % count_of_options;
+
+    options_box_text->setString("< | " + options[current_option] + " | >");
 
 };
 
 void OptionsBox::decrease_option() {
 
-    options_box_text->setString("< | " + options[current_option-- % count_of_options] + " | >");
+    current_option = (current_option == 0) ? count_of_options-1 : (current_option-1) % count_of_options;
+
+    options_box_text->setString("< | " + options[current_option] + " | >");
 
 };
+
+std::string OptionsBox::get_current_option_string() {
+
+    std::cout << current_option << " " << count_of_options << std::endl;
+
+    return options[current_option];
+
+}
 
 /* InputTextBox */
 
@@ -172,7 +187,7 @@ sf::VertexArray PhasePortraitArea::form_trajectory(std::string file_name) {
 
     std::cout << file_name << std::endl;
 
-    while (in >> current_t >> current_u >> current_v) { data.push_back(ChartPoint(current_u*10, current_v*10)); }
+    while (in >> current_t >> current_u >> current_v) { data.push_back(ChartPoint(current_u*30, current_v*30)); }
     
     points.resize(data.size());
 

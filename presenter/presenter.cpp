@@ -26,28 +26,115 @@ void Presenter::tweak_text_box(Text &txt, std::string value_string, Vector2f pos
 
 
 
-void Presenter::find_trajectory(std::string name_output_file, double alpha, double beta, double gamma, double start_u, double start_v) {
+void Presenter::find_trajectory(std::string name_output_file, std::string name_model, double alpha, double beta, double gamma, double start_u, double start_v, double start_t, double end_t, double h) {
 
-    SolverRK2 solver_rk2("temporary-files/charts_data");
-    solver_rk2.set_file_name_to_save_charts_data(name_output_file);
+    std::string directory = "temporary-files/charts_data";
 
+    std::cout << name_model << std::endl;
+
+    if (name_model == "ModelLotkeVolterraBasic") {
+
+        SolverRK2 solver_rk2(directory);
+        solver_rk2.set_file_name_to_save_charts_data(name_output_file);
     
-    ModelLotkeVolterraBasic *mdl = new ModelLotkeVolterraBasic();
-    mdl->set_gamma(gamma);
-    mdl->set_starting_condition(SystemState(start_u, start_v));
+        
+        ModelLotkeVolterraBasic *mdl = new ModelLotkeVolterraBasic();
+        mdl->set_gamma(gamma);
+        mdl->set_starting_condition(SystemState(start_u, start_v));
+    
+        solver_rk2.solve(*mdl, start_t, end_t, h);
 
-    solver_rk2.solve(*mdl, 0, 15, 0.02);
+    } else if (name_model == "ModelLotkeVolterraCompetition") {
+
+        // std::cout << "ModelLotkeVolterraCompetition" << std::endl;
+
+        // SolverRK2 solver_rk2(directory);
+        // solver_rk2.set_file_name_to_save_charts_data(name_output_file);
+        SolverAdamsMoultone solver_adams_moultone(directory);
+        solver_adams_moultone.set_file_name_to_save_charts_data(name_output_file);
+    
+        
+        ModelLotkeVolterraCompetition *mdl = new ModelLotkeVolterraCompetition();
+        
+        mdl->set_alpha(alpha);
+        mdl->set_beta(beta);
+        mdl->set_gamma(gamma);
+
+        mdl->set_starting_condition(SystemState(start_u, start_v));
+
+        // solver_rk2.solve(*mdl, start_t, end_t, h);
+        solver_adams_moultone.solve(*mdl, start_t, end_t, h);
+
+
+    } else if(name_model == "ModelGauseCompetition") {
+
+        SolverAdamsBushforte solver_adams_bushforte(directory);
+        solver_adams_bushforte.set_file_name_to_save_charts_data(name_output_file);
+        // SolverAdamsMoultone solver_adams_moultone(directory);
+        // solver_adams_moultone.set_file_name_to_save_charts_data(name_output_file);
+    
+        
+        ModelGauseCompetition *mdl = new ModelGauseCompetition();
+        
+        mdl->set_alpha(alpha);
+        mdl->set_beta(beta);
+        mdl->set_gamma(gamma);
+
+        mdl->set_starting_condition(SystemState(start_u, start_v));
+
+        solver_adams_bushforte.solve(*mdl, start_t, end_t, h);
+        // solver_adams_moultone.solve(*mdl, start_t, end_t, h);
+
+
+
+    } else if(name_model == "ModelFibonacci (D)") {
+
+        SolverDiscrete solver_discrete(directory);
+        solver_discrete.set_file_name_to_save_charts_data(name_output_file);
+        
+        ModelFibonacci *mdl = new ModelFibonacci();
+        
+        // mdl->set_alpha(alpha);
+        // mdl->set_beta(beta);
+        // mdl->set_gamma(gamma);
+
+        mdl->set_starting_condition(SystemState(start_u, start_v));
+
+        solver_discrete.solve(*mdl, start_t, end_t, h);
+
+    } else if(name_model == "ModelNicholsonBailey (D)") {
+
+        SolverDiscrete solver_discrete(directory);
+        solver_discrete.set_file_name_to_save_charts_data(name_output_file);
+        
+        ModelNicholsonBailey *mdl = new ModelNicholsonBailey();
+        
+        mdl->set_alpha(alpha);
+        mdl->set_r(beta);
+        // mdl->set_gamma(gamma);
+
+        mdl->set_starting_condition(SystemState(start_u, start_v));
+
+        solver_discrete.solve(*mdl, start_t, end_t, h);
+
+
+
+    }
+
+
 
 }
 
 void Presenter::start_main_loop() {
 
-    std::string arr[3] = {"OPTION1", "OPTION2", "OPTION3"};
+    std::string arr[5] = {"ModelLotkeVolterraBasic", "ModelLotkeVolterraCompetition", "ModelGauseCompetition", "ModelFibonacci (D)", "ModelNicholsonBailey (D)"};
 
     int i;
 
     double alpha, beta, gamma;
     double start_u, start_v;
+    double start_t, end_t;
+    double h;
     double koef;
 
     RenderWindow window(VideoMode(1324, 512), "Hello World");
@@ -61,15 +148,18 @@ void Presenter::start_main_loop() {
 
     PhasePortraitArea phase_portrait_area({400.f, 400.f}, {900.f, 50.f});
 
-    Button button({100.f, 50.f}, {400.f, 440.f}, font, "Show PP");
+    Button button({100.f, 50.f}, {600.f, 240.f}, font, "Show PP");
 
-    OptionsBox options_box({200.f, 60.f}, {20.f, 20.f}, font, arr, 3);
+    OptionsBox options_box({600.f, 60.f}, {20.f, 20.f}, font, arr, 5);
 
     InputTextBox input_text_box_first({130.f, 40.f}, {40.f, 120.f}, font);
     InputTextBox input_text_box_second({130.f, 40.f}, {40.f, 200.f}, font);
     InputTextBox input_text_box_third({130.f, 40.f}, {40.f, 280.f}, font);
     InputTextBox input_text_box_start_condition_u({130.f, 40.f}, {90.f, 360.f}, font);
     InputTextBox input_text_box_start_condition_v({130.f, 40.f}, {310.f, 360.f}, font);
+    InputTextBox input_text_box_start_t({130.f, 40.f}, {90.f, 420.f}, font);
+    InputTextBox input_text_box_end_t({130.f, 40.f}, {310.f, 420.f}, font);
+    InputTextBox input_text_box_h({130.f, 40.f}, {530.f, 420.f}, font);
 
     Text model_name;
     Text param_first;
@@ -77,6 +167,9 @@ void Presenter::start_main_loop() {
     Text param_third;
     Text start_condition_u;
     Text start_condition_v;
+    Text text_start_t;
+    Text text_end_t;
+    Text text_h;
 
     tweak_text_box(model_name, "Model name", {300.f, 300.f}, font);
     tweak_text_box(param_first, "P1", {5.f, 123.f}, font);
@@ -84,6 +177,9 @@ void Presenter::start_main_loop() {
     tweak_text_box(param_third, "P3", {5.f, 283.f}, font);
     tweak_text_box(start_condition_u, "Start u:", {5.f, 363.f}, font);
     tweak_text_box(start_condition_v, "Start v:", {230.f, 363.f}, font);
+    tweak_text_box(text_start_t, "Start t: ",  {5.f, 423.f}, font);
+    tweak_text_box(text_end_t, "End t: ",  {240.f, 423.f}, font);
+    tweak_text_box(text_h, "H: ", {495.f, 423.f}, font);
 
 
     while (window.isOpen()) {
@@ -104,9 +200,14 @@ void Presenter::start_main_loop() {
                     start_u = input_text_box_start_condition_u.get_parameter_value();
                     start_v = input_text_box_start_condition_v.get_parameter_value();
 
+                    start_t = input_text_box_start_t.get_parameter_value();
+                    end_t = input_text_box_end_t.get_parameter_value();
+
+                    h = input_text_box_h.get_parameter_value();
+
                     for (i=0, koef = 0.7; i < 5; i++, koef += 0.15) {
                         
-                        find_trajectory("trajectory_" + std::to_string(i) + ".txt", alpha, beta, gamma, start_u*koef, start_v*koef);
+                        find_trajectory("trajectory_" + std::to_string(i) + ".txt", options_box.get_current_option_string(), alpha, beta, gamma, start_u*koef, start_v*koef, start_t, end_t, h);
                         trajectories[i] = phase_portrait_area.form_trajectory("temporary-files/charts_data/trajectory_" + std::to_string(i) + ".txt");
                     
                     }
@@ -126,6 +227,9 @@ void Presenter::start_main_loop() {
                 if (input_text_box_third.check_is_mouse_over(sf::Mouse::getPosition(window).x, sf::Mouse::getPosition(window).y)) input_text_box_third.remove_character();
                 if (input_text_box_start_condition_u.check_is_mouse_over(sf::Mouse::getPosition(window).x, sf::Mouse::getPosition(window).y)) input_text_box_start_condition_u.remove_character();
                 if (input_text_box_start_condition_v.check_is_mouse_over(sf::Mouse::getPosition(window).x, sf::Mouse::getPosition(window).y)) input_text_box_start_condition_v.remove_character();
+                if (input_text_box_start_t.check_is_mouse_over(sf::Mouse::getPosition(window).x, sf::Mouse::getPosition(window).y)) input_text_box_start_t.remove_character();
+                if (input_text_box_end_t.check_is_mouse_over(sf::Mouse::getPosition(window).x, sf::Mouse::getPosition(window).y)) input_text_box_end_t.remove_character();
+                if (input_text_box_h.check_is_mouse_over(sf::Mouse::getPosition(window).x, sf::Mouse::getPosition(window).y)) input_text_box_h.remove_character();
 
             }
 
@@ -136,6 +240,9 @@ void Presenter::start_main_loop() {
                 if (input_text_box_third.check_is_mouse_over(sf::Mouse::getPosition(window).x, sf::Mouse::getPosition(window).y)) input_text_box_third.add_character(static_cast<char>(event.text.unicode));
                 if (input_text_box_start_condition_u.check_is_mouse_over(sf::Mouse::getPosition(window).x, sf::Mouse::getPosition(window).y)) input_text_box_start_condition_u.add_character(static_cast<char>(event.text.unicode));
                 if (input_text_box_start_condition_v.check_is_mouse_over(sf::Mouse::getPosition(window).x, sf::Mouse::getPosition(window).y)) input_text_box_start_condition_v.add_character(static_cast<char>(event.text.unicode));
+                if (input_text_box_start_t.check_is_mouse_over(sf::Mouse::getPosition(window).x, sf::Mouse::getPosition(window).y)) input_text_box_start_t.add_character(static_cast<char>(event.text.unicode));
+                if (input_text_box_end_t.check_is_mouse_over(sf::Mouse::getPosition(window).x, sf::Mouse::getPosition(window).y)) input_text_box_end_t.add_character(static_cast<char>(event.text.unicode));
+                if (input_text_box_h.check_is_mouse_over(sf::Mouse::getPosition(window).x, sf::Mouse::getPosition(window).y)) input_text_box_h.add_character(static_cast<char>(event.text.unicode));
 
             }
         
@@ -152,21 +259,25 @@ void Presenter::start_main_loop() {
         window.draw(input_text_box_third);
         window.draw(input_text_box_start_condition_u);
         window.draw(input_text_box_start_condition_v);
+        window.draw(input_text_box_start_t);
+        window.draw(input_text_box_end_t);
+        window.draw(input_text_box_h);
 
         window.draw(param_first);
         window.draw(param_second);
         window.draw(param_third);
         window.draw(start_condition_u);
         window.draw(start_condition_v);
+        window.draw(text_start_t);
+        window.draw(text_end_t);
+        window.draw(text_h);
+
 
         window.draw(model_name);
 
         window.draw(phase_portrait_area);
 
-        // window.draw(trajectories[2]);
-
         for (i=0; i<5; i++) window.draw(trajectories[i]);
-        // window.draw(var);
 
         window.display();
 
