@@ -171,6 +171,15 @@ void Presenter::start_main_loop() {
     Text text_end_t;
     Text text_h;
 
+    RectangleShape crutch1({500.f, 47.f});
+    RectangleShape crutch2({500.f, 500.f});
+
+    crutch1.setFillColor(sf::Color::Black);
+    crutch2.setFillColor(sf::Color::Black);
+
+    crutch1.setPosition({900.f, 0.f});
+    crutch2.setPosition({1302.f, 0.f});
+
     tweak_text_box(model_name, "Model name", {300.f, 300.f}, font);
     tweak_text_box(param_first, "P1", {5.f, 123.f}, font);
     tweak_text_box(param_second, "P2", {5.f, 203.f}, font);
@@ -271,13 +280,15 @@ void Presenter::start_main_loop() {
         window.draw(text_start_t);
         window.draw(text_end_t);
         window.draw(text_h);
-
-
+        
         window.draw(model_name);
-
+        
         window.draw(phase_portrait_area);
-
+        
         for (i=0; i<5; i++) window.draw(trajectories[i]);
+        
+        window.draw(crutch2);
+        window.draw(crutch1);
 
         window.display();
 
