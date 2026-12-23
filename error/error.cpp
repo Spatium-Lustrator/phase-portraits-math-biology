@@ -30,12 +30,6 @@ ErrorModelInvalidParameter::ErrorModelInvalidParameter(const char *value_name_mo
 
 };
 
-// const char* ErrorModelInvalidParameter::what() const noexcept {
-
-//     return message.c_str();
-
-// };
-
 /* ErrorPresenterNoParameter */
 
 ErrorPresenterNoParameter::ErrorPresenterNoParameter() {

@@ -74,11 +74,3 @@ public:
     ErrorPresenterNoParameter();
 
 };
-
-// class ErrorSimulation: protected Error {
-
-// };
-
-// class ErrorSimulationTooManyObjects: protected ErrorSimulation {
-
-// };
