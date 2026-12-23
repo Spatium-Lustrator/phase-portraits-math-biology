@@ -1,4 +1,5 @@
 #include <fstream>
+#include <iostream>
 
 #include "solver/solver.hpp"
 #include "presenter/presenter.hpp"
@@ -20,10 +21,12 @@ int main(int argc, char** argv) {
     // mdl->set_starting_condition(SystemState(0.2, 0.3));
 
     // slv.solve(*mdl, 0, 15, 0.02);
-
+    
     Presenter *prst =  new Presenter();
 
     prst->start_main_loop();
+    
+
 
     return 0;
 }

@@ -137,7 +137,7 @@ void Presenter::start_main_loop() {
     double h;
     double koef;
 
-    RenderWindow window(VideoMode(1324, 512), "Hello World");
+    RenderWindow window(VideoMode(1324, 512), "MathBiology");
     Event event;
 
     Font font;
@@ -216,8 +216,12 @@ void Presenter::start_main_loop() {
 
                     for (i=0, koef = 0.7; i < 5; i++, koef += 0.15) {
                         
-                        find_trajectory("trajectory_" + std::to_string(i) + ".txt", options_box.get_current_option_string(), alpha, beta, gamma, start_u*koef, start_v*koef, start_t, end_t, h);
-                        trajectories[i] = phase_portrait_area.form_trajectory("temporary-files/charts_data/trajectory_" + std::to_string(i) + ".txt");
+                        try {
+                            find_trajectory("trajectory_" + std::to_string(i) + ".txt", options_box.get_current_option_string(), alpha, beta, gamma, start_u*koef, start_v*koef, start_t, end_t, h);
+                            trajectories[i] = phase_portrait_area.form_trajectory("temporary-files/charts_data/trajectory_" + std::to_string(i) + ".txt");
+                        } catch(const Error &err) {
+                            std::cout << err.what() << '\n';
+                        }
                     
                     }
 
