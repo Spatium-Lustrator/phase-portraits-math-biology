@@ -32,21 +32,21 @@ void Presenter::find_trajectory(std::string name_output_file, std::string name_m
 
     std::cout << name_model << std::endl;
 
-    if (name_model == "ModelLotkeVolterraBasic") {
+    if (name_model == "ModelLotkiVolterraBasic") {
 
         SolverRK2 solver_rk2(directory);
         solver_rk2.set_file_name_to_save_charts_data(name_output_file);
     
         
-        ModelLotkeVolterraBasic *mdl = new ModelLotkeVolterraBasic();
+        ModelLotkiVolterraBasic *mdl = new ModelLotkiVolterraBasic();
         mdl->set_gamma(gamma);
         mdl->set_starting_condition(SystemState(start_u, start_v));
     
         solver_rk2.solve(*mdl, start_t, end_t, h);
 
-    } else if (name_model == "ModelLotkeVolterraCompetition") {
+    } else if (name_model == "ModelLotkiVolterraCompetition") {
 
-        // std::cout << "ModelLotkeVolterraCompetition" << std::endl;
+        // std::cout << "ModelLotkiVolterraCompetition" << std::endl;
 
         // SolverRK2 solver_rk2(directory);
         // solver_rk2.set_file_name_to_save_charts_data(name_output_file);
@@ -54,7 +54,7 @@ void Presenter::find_trajectory(std::string name_output_file, std::string name_m
         solver_adams_moultone.set_file_name_to_save_charts_data(name_output_file);
     
         
-        ModelLotkeVolterraCompetition *mdl = new ModelLotkeVolterraCompetition();
+        ModelLotkiVolterraCompetition *mdl = new ModelLotkiVolterraCompetition();
         
         mdl->set_alpha(alpha);
         mdl->set_beta(beta);
@@ -127,7 +127,7 @@ void Presenter::find_trajectory(std::string name_output_file, std::string name_m
 
 void Presenter::start_main_loop() {
 
-    std::string arr[5] = {"ModelLotkeVolterraBasic", "ModelLotkeVolterraCompetition", "ModelGauseCompetition", "ModelFibonacci (D)", "ModelNicholsonBailey (D)"};
+    std::string arr[5] = {"ModelLotkiVolterraBasic", "ModelLotkiVolterraCompetition", "ModelGauseCompetition", "ModelFibonacci (D)", "ModelNicholsonBailey (D)"};
 
     int i;
 
@@ -285,7 +285,7 @@ void Presenter::start_main_loop() {
         window.draw(text_end_t);
         window.draw(text_h);
         
-        window.draw(model_name);
+        // window.draw(model_name);
         
         window.draw(phase_portrait_area);
         

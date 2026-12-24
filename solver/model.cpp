@@ -41,27 +41,27 @@ SystemState Model::get_starting_condition() { return starting_condition; };
 
 void Model::set_starting_condition(SystemState new_value_starting_condition) { starting_condition = new_value_starting_condition; };
 
-/* ModelLotkeVolterraBasic */
+/* ModelLotkiVolterraBasic */
 
-ModelLotkeVolterraBasic::ModelLotkeVolterraBasic() : gamma(0.2) {};
+ModelLotkiVolterraBasic::ModelLotkiVolterraBasic() : gamma(0.2) {};
 
-ModelLotkeVolterraBasic::ModelLotkeVolterraBasic(double value_gamma) : gamma(value_gamma) {
+ModelLotkiVolterraBasic::ModelLotkiVolterraBasic(double value_gamma) : gamma(value_gamma) {
 
-    if (value_gamma <= 0) throw ErrorModelInvalidParameter("ModelLotkeVolterraBasic", "gamma", value_gamma, 0);
+    if (value_gamma <= 0) throw ErrorModelInvalidParameter("ModelLotkiVolterraBasic", "gamma", value_gamma, 0);
 
 }; 
 
-double ModelLotkeVolterraBasic::get_gamma() { return gamma; };
+double ModelLotkiVolterraBasic::get_gamma() { return gamma; };
 
-void ModelLotkeVolterraBasic::set_gamma(double new_value_gamma) { 
+void ModelLotkiVolterraBasic::set_gamma(double new_value_gamma) { 
     
-    if (new_value_gamma <= 0) throw ErrorModelInvalidParameter("ModelLotkeVolterraBasic", "gamma", new_value_gamma, 0);
+    if (new_value_gamma <= 0) throw ErrorModelInvalidParameter("ModelLotkiVolterraBasic", "gamma", new_value_gamma, 0);
 
     gamma = new_value_gamma; 
 
 };
 
-SystemState ModelLotkeVolterraBasic::f(double t, SystemState state) {
+SystemState ModelLotkiVolterraBasic::f(double t, SystemState state) {
 
     double u_new = state.u*(1 - state.v);
     double v_new = gamma*(state.v)*(state.u - 1);
@@ -72,51 +72,51 @@ SystemState ModelLotkeVolterraBasic::f(double t, SystemState state) {
 
 };
 
-/* ModelLotkeVolterraCompetition */
+/* ModelLotkiVolterraCompetition */
 
-ModelLotkeVolterraCompetition::ModelLotkeVolterraCompetition(): alpha(0.2), beta(0.2), gamma(0.2) {};
+ModelLotkiVolterraCompetition::ModelLotkiVolterraCompetition(): alpha(0.2), beta(0.2), gamma(0.2) {};
 
-ModelLotkeVolterraCompetition::ModelLotkeVolterraCompetition(double value_alpha, double value_beta, double value_gamma) : alpha(value_alpha), beta(value_beta), gamma(value_gamma) {
+ModelLotkiVolterraCompetition::ModelLotkiVolterraCompetition(double value_alpha, double value_beta, double value_gamma) : alpha(value_alpha), beta(value_beta), gamma(value_gamma) {
 
-    if (value_alpha <= 0) throw ErrorModelInvalidParameter("ModelLotkeVolterraCompetition", "alpha", value_alpha, 0);
+    if (value_alpha <= 0) throw ErrorModelInvalidParameter("ModelLotkiVolterraCompetition", "alpha", value_alpha, 0);
     
-    if (value_beta <= 0) throw ErrorModelInvalidParameter("ModelLotkeVolterraCompetition", "beta", value_beta, 0);
+    if (value_beta <= 0) throw ErrorModelInvalidParameter("ModelLotkiVolterraCompetition", "beta", value_beta, 0);
     
-    if (value_gamma <= 0) throw ErrorModelInvalidParameter("ModelLotkeVolterraCompetition", "gamma", value_gamma, 0);
+    if (value_gamma <= 0) throw ErrorModelInvalidParameter("ModelLotkiVolterraCompetition", "gamma", value_gamma, 0);
 
 };
 
-double ModelLotkeVolterraCompetition::get_alpha() { return alpha; };
+double ModelLotkiVolterraCompetition::get_alpha() { return alpha; };
 
-double ModelLotkeVolterraCompetition::get_beta() { return beta; };
+double ModelLotkiVolterraCompetition::get_beta() { return beta; };
 
-double ModelLotkeVolterraCompetition::get_gamma() { return gamma; };
+double ModelLotkiVolterraCompetition::get_gamma() { return gamma; };
 
 
-void ModelLotkeVolterraCompetition::set_alpha(double new_value_alpha) { 
+void ModelLotkiVolterraCompetition::set_alpha(double new_value_alpha) { 
     
-    if (new_value_alpha <= 0) throw ErrorModelInvalidParameter("ModelLotkeVolterraCompetition", "alpha", new_value_alpha, 0);
+    if (new_value_alpha <= 0) throw ErrorModelInvalidParameter("ModelLotkiVolterraCompetition", "alpha", new_value_alpha, 0);
 
     alpha = new_value_alpha; 
 
 };
 
-void ModelLotkeVolterraCompetition::set_beta(double new_value_beta) { 
+void ModelLotkiVolterraCompetition::set_beta(double new_value_beta) { 
     
-    if (new_value_beta <= 0) throw ErrorModelInvalidParameter("ModelLotkeVolterraCompetition", "beta", new_value_beta, 0);
+    if (new_value_beta <= 0) throw ErrorModelInvalidParameter("ModelLotkiVolterraCompetition", "beta", new_value_beta, 0);
     beta = new_value_beta; 
 
 };
 
-void ModelLotkeVolterraCompetition::set_gamma(double new_value_gamma) { 
+void ModelLotkiVolterraCompetition::set_gamma(double new_value_gamma) { 
     
-    if (new_value_gamma <= 0) throw ErrorModelInvalidParameter("ModelLotkeVolterraCompetition", "gamma", new_value_gamma, 0);
+    if (new_value_gamma <= 0) throw ErrorModelInvalidParameter("ModelLotkiVolterraCompetition", "gamma", new_value_gamma, 0);
     gamma = new_value_gamma; 
 
 };
 
 
-SystemState ModelLotkeVolterraCompetition::f(double t, SystemState state) {
+SystemState ModelLotkiVolterraCompetition::f(double t, SystemState state) {
 
     double u_new = state.u*(1 - alpha*(state.u) - state.v);
     double v_new = (state.v)*(-gamma - beta*state.v + state.u);

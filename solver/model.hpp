@@ -36,7 +36,7 @@ public:
 
 };
 
-class ModelLotkeVolterraBasic: public Model {
+class ModelLotkiVolterraBasic: public Model {
 
 protected:
 
@@ -44,9 +44,9 @@ protected:
 
 public:
 
-    ModelLotkeVolterraBasic();
+    ModelLotkiVolterraBasic();
 
-    ModelLotkeVolterraBasic(double value_gamma);
+    ModelLotkiVolterraBasic(double value_gamma);
 
     double get_gamma();
 
@@ -56,7 +56,7 @@ public:
 
 };
 
-class ModelLotkeVolterraCompetition: public Model {
+class ModelLotkiVolterraCompetition: public Model {
 
 protected:
 
@@ -66,9 +66,9 @@ protected:
 
 public:
 
-    ModelLotkeVolterraCompetition();
+    ModelLotkiVolterraCompetition();
 
-    ModelLotkeVolterraCompetition(double value_alpha, double value_beta, double value_gamma);
+    ModelLotkiVolterraCompetition(double value_alpha, double value_beta, double value_gamma);
 
     double get_alpha();
     double get_beta();

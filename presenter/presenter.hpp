@@ -22,12 +22,12 @@ public:
 
     void find_trajectory(std::string name_output_file, std::string name_model, double alpha, double beta, double gamma, double start_u, double start_v, double start_t, double end_t, double h);
 
-    void on_click_show_phase_portrait_simulation();
+    // void on_click_show_phase_portrait_simulation();
 
-    void on_click_system_start();
+    // void on_click_system_start();
 
-    void on_click_system_end();
+    // void on_click_system_end();
 
-    void on_click_system_pause();
+    // void on_click_system_pause();
 
 };
