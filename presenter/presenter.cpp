@@ -161,6 +161,9 @@ void Presenter::start_main_loop() {
     InputTextBox input_text_box_end_t({130.f, 40.f}, {310.f, 420.f}, font);
     InputTextBox input_text_box_h({130.f, 40.f}, {530.f, 420.f}, font);
 
+    Text scale_x[13];
+    Text scale_y[13];
+
     Text model_name;
     Text param_first;
     Text param_second;
@@ -177,7 +180,7 @@ void Presenter::start_main_loop() {
     crutch1.setFillColor(sf::Color::Black);
     crutch2.setFillColor(sf::Color::Black);
 
-    crutch1.setPosition({900.f, 0.f});
+    crutch1.setPosition({895.f, 0.f});
     crutch2.setPosition({1302.f, 0.f});
 
     tweak_text_box(model_name, "Model name", {300.f, 300.f}, font);
@@ -189,6 +192,10 @@ void Presenter::start_main_loop() {
     tweak_text_box(text_start_t, "Start t: ",  {5.f, 423.f}, font);
     tweak_text_box(text_end_t, "End t: ",  {240.f, 423.f}, font);
     tweak_text_box(text_h, "H: ", {495.f, 423.f}, font);
+
+    for (i=0; i<13; i++) {tweak_text_box(scale_x[i], std::to_string(i), {(float)(900 + i*30), 450.f}, font);}
+
+    for (i=0; i<13; i++) {tweak_text_box(scale_y[i], std::to_string(i), {870.f, (float)(420-i*30)}, font);}
 
 
     while (window.isOpen()) {
@@ -285,6 +292,8 @@ void Presenter::start_main_loop() {
         window.draw(text_end_t);
         window.draw(text_h);
         
+        for (i=0; i<13; i++) { window.draw(scale_x[i]); }
+        for (i=0; i<13; i++) { window.draw(scale_y[i]); }
         // window.draw(model_name);
         
         window.draw(phase_portrait_area);

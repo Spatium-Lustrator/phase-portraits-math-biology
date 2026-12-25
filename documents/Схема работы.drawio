@@ -1,0 +1,240 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="C5RBs43oDa-KdzZeNtuy" name="Страница-1">
+    <mxGraphModel dx="3445" dy="3050" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="WIyWlLk6GJQsqaUBKTNV-0" />
+        <mxCell id="WIyWlLk6GJQsqaUBKTNV-1" parent="WIyWlLk6GJQsqaUBKTNV-0" />
+        <mxCell id="kZqmgbLIj4WseujvRfG_-2" edge="1" parent="WIyWlLk6GJQsqaUBKTNV-1" source="kZqmgbLIj4WseujvRfG_-0" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;libavoidRouting=1;libavoidLanes=1;" target="kZqmgbLIj4WseujvRfG_-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="kZqmgbLIj4WseujvRfG_-0" parent="WIyWlLk6GJQsqaUBKTNV-1" style="rounded=0;whiteSpace=wrap;html=1;" value="Пользователь нажимает кнопку отрисовки фазового портрета" vertex="1">
+          <mxGeometry height="60" width="360" x="970" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="kZqmgbLIj4WseujvRfG_-6" edge="1" parent="WIyWlLk6GJQsqaUBKTNV-1" source="kZqmgbLIj4WseujvRfG_-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;entryX=0;entryY=0.5;entryDx=0;entryDy=0;libavoidRouting=1;libavoidLanes=1;" target="kZqmgbLIj4WseujvRfG_-4" value="yes">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1342" y="370" />
+              <mxPoint x="1342" y="500" />
+            </Array>
+            <mxPoint x="1629" y="560" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ObDau4S1YUMbyhse7tLF-12" edge="1" parent="WIyWlLk6GJQsqaUBKTNV-1" source="kZqmgbLIj4WseujvRfG_-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;libavoidRouting=1;libavoidLanes=1;" value="no">
+          <mxGeometry relative="1" x="0.0631" as="geometry">
+            <Array as="points">
+              <mxPoint x="796" y="370" />
+              <mxPoint x="796" y="460" />
+            </Array>
+            <mxPoint x="150" y="460" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="kZqmgbLIj4WseujvRfG_-1" parent="WIyWlLk6GJQsqaUBKTNV-1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="Все необходимые параметры для данной модели были введены?" vertex="1">
+          <mxGeometry height="160" width="246" x="1027" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="kZqmgbLIj4WseujvRfG_-7" edge="1" parent="WIyWlLk6GJQsqaUBKTNV-1" source="kZqmgbLIj4WseujvRfG_-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;libavoidRouting=1;libavoidLanes=1;" target="kZqmgbLIj4WseujvRfG_-5">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1570" y="565" />
+              <mxPoint x="1580" y="565" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="kZqmgbLIj4WseujvRfG_-4" parent="WIyWlLk6GJQsqaUBKTNV-1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="Выбор солвера, соответствующего выбранной модели (каждой модели при компиляции ставится в соответствие солвер)" vertex="1">
+          <mxGeometry height="60" width="320" x="1410" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="kZqmgbLIj4WseujvRfG_-9" edge="1" parent="WIyWlLk6GJQsqaUBKTNV-1" source="kZqmgbLIj4WseujvRfG_-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;libavoidRouting=1;libavoidLanes=1;" target="kZqmgbLIj4WseujvRfG_-8">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1580" y="725" />
+              <mxPoint x="1650" y="725" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="kZqmgbLIj4WseujvRfG_-5" parent="WIyWlLk6GJQsqaUBKTNV-1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="Запуск солвера и формирование файлов для пяти траекторий" vertex="1">
+          <mxGeometry height="60" width="280" x="1440" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="ObDau4S1YUMbyhse7tLF-11" edge="1" parent="WIyWlLk6GJQsqaUBKTNV-1" source="kZqmgbLIj4WseujvRfG_-8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;libavoidRouting=1;libavoidLanes=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1650" y="1450" />
+            </Array>
+            <mxPoint x="1350" y="1450" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="kZqmgbLIj4WseujvRfG_-8" parent="WIyWlLk6GJQsqaUBKTNV-1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="Отрисовка траекторий в окошке" vertex="1">
+          <mxGeometry height="60" width="240" x="1530" y="790" as="geometry" />
+        </mxCell>
+        <mxCell id="kZqmgbLIj4WseujvRfG_-15" edge="1" parent="WIyWlLk6GJQsqaUBKTNV-1" source="kZqmgbLIj4WseujvRfG_-10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;libavoidRouting=1;libavoidLanes=1;" target="kZqmgbLIj4WseujvRfG_-12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="kZqmgbLIj4WseujvRfG_-10" parent="WIyWlLk6GJQsqaUBKTNV-1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="Пользователь совершает действие" vertex="1">
+          <mxGeometry height="60" width="310" x="490" y="-120" as="geometry" />
+        </mxCell>
+        <mxCell id="kZqmgbLIj4WseujvRfG_-19" edge="1" parent="WIyWlLk6GJQsqaUBKTNV-1" source="kZqmgbLIj4WseujvRfG_-12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;libavoidRouting=1;libavoidLanes=1;" target="kZqmgbLIj4WseujvRfG_-17" value="yes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="kZqmgbLIj4WseujvRfG_-22" edge="1" parent="WIyWlLk6GJQsqaUBKTNV-1" source="kZqmgbLIj4WseujvRfG_-12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;entryX=0.5;entryY=0;entryDx=0;entryDy=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;libavoidRouting=1;libavoidLanes=1;" target="kZqmgbLIj4WseujvRfG_-21" value="no">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="453" y="60" />
+            </Array>
+            <mxPoint x="410" y="350" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="kZqmgbLIj4WseujvRfG_-12" parent="WIyWlLk6GJQsqaUBKTNV-1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="Это нажатие левой кнопки мыши?" vertex="1">
+          <mxGeometry height="80" width="280" x="505" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="kZqmgbLIj4WseujvRfG_-20" edge="1" parent="WIyWlLk6GJQsqaUBKTNV-1" source="kZqmgbLIj4WseujvRfG_-17" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;libavoidRouting=1;libavoidLanes=1;" target="kZqmgbLIj4WseujvRfG_-0" value="yes">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1287" y="60" />
+              <mxPoint x="1287" y="125" />
+              <mxPoint x="950" y="125" />
+              <mxPoint x="950" y="180" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="kZqmgbLIj4WseujvRfG_-17" parent="WIyWlLk6GJQsqaUBKTNV-1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="&lt;span style=&quot;font-size: 12px;&quot;&gt;Курсор над кнопкой отрисовки ФП?&lt;/span&gt;" vertex="1">
+          <mxGeometry height="80" width="246" x="1021" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="kZqmgbLIj4WseujvRfG_-28" edge="1" parent="WIyWlLk6GJQsqaUBKTNV-1" source="kZqmgbLIj4WseujvRfG_-21" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;libavoidRouting=1;libavoidLanes=1;" target="kZqmgbLIj4WseujvRfG_-24" value="yes">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="635" y="360" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ObDau4S1YUMbyhse7tLF-7" edge="1" parent="WIyWlLk6GJQsqaUBKTNV-1" source="kZqmgbLIj4WseujvRfG_-21" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" value="no">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="150" y="359.2857142857142" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="kZqmgbLIj4WseujvRfG_-21" parent="WIyWlLk6GJQsqaUBKTNV-1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="Это нажатие кнопки на клавиатуре?" vertex="1">
+          <mxGeometry height="140" width="225" x="340" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="kZqmgbLIj4WseujvRfG_-30" edge="1" parent="WIyWlLk6GJQsqaUBKTNV-1" source="kZqmgbLIj4WseujvRfG_-23" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;libavoidRouting=1;libavoidLanes=1;" target="kZqmgbLIj4WseujvRfG_-25">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1350" y="705" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="kZqmgbLIj4WseujvRfG_-31" connectable="0" parent="kZqmgbLIj4WseujvRfG_-30" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="yes" vertex="1">
+          <mxGeometry relative="1" x="-0.3423" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="kZqmgbLIj4WseujvRfG_-32" edge="1" parent="WIyWlLk6GJQsqaUBKTNV-1" source="kZqmgbLIj4WseujvRfG_-23" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;libavoidRouting=1;libavoidLanes=1;" target="kZqmgbLIj4WseujvRfG_-26" value="no">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="760" y="705" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="kZqmgbLIj4WseujvRfG_-23" parent="WIyWlLk6GJQsqaUBKTNV-1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="Нажат backspace?" vertex="1">
+          <mxGeometry height="90" width="225" x="780" y="660" as="geometry" />
+        </mxCell>
+        <mxCell id="kZqmgbLIj4WseujvRfG_-29" edge="1" parent="WIyWlLk6GJQsqaUBKTNV-1" source="kZqmgbLIj4WseujvRfG_-24" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;libavoidRouting=1;libavoidLanes=1;" target="kZqmgbLIj4WseujvRfG_-23" value="yes">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="893" y="555" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="kZqmgbLIj4WseujvRfG_-35" edge="1" parent="WIyWlLk6GJQsqaUBKTNV-1" source="kZqmgbLIj4WseujvRfG_-24" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;exitX=0;exitY=0.5;exitDx=0;exitDy=0;libavoidRouting=1;libavoidLanes=1;" target="kZqmgbLIj4WseujvRfG_-34" value="no">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="375" y="555" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="kZqmgbLIj4WseujvRfG_-24" parent="WIyWlLk6GJQsqaUBKTNV-1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="Курсор над каким-то полем ввода?" vertex="1">
+          <mxGeometry height="150" width="290" x="490" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="ObDau4S1YUMbyhse7tLF-10" edge="1" parent="WIyWlLk6GJQsqaUBKTNV-1" source="kZqmgbLIj4WseujvRfG_-25" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;libavoidRouting=1;libavoidLanes=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1350" y="1450" />
+            </Array>
+            <mxPoint x="810" y="1450" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="kZqmgbLIj4WseujvRfG_-25" parent="WIyWlLk6GJQsqaUBKTNV-1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="Убрать последний символ строки в этом поле ввода (если есть)" vertex="1">
+          <mxGeometry height="60" width="280" x="1210" y="790" as="geometry" />
+        </mxCell>
+        <mxCell id="kZqmgbLIj4WseujvRfG_-33" edge="1" parent="WIyWlLk6GJQsqaUBKTNV-1" source="kZqmgbLIj4WseujvRfG_-26" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;libavoidRouting=1;libavoidLanes=1;" target="kZqmgbLIj4WseujvRfG_-27" value="yes">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="940" y="935" />
+              <mxPoint x="940" y="1045" />
+              <mxPoint x="813" y="1045" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ObDau4S1YUMbyhse7tLF-9" edge="1" parent="WIyWlLk6GJQsqaUBKTNV-1" source="kZqmgbLIj4WseujvRfG_-26" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="150" y="934.2857142857138" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="kZqmgbLIj4WseujvRfG_-26" parent="WIyWlLk6GJQsqaUBKTNV-1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="Нажат печатный символ?" vertex="1">
+          <mxGeometry height="130" width="320" x="600" y="870" as="geometry" />
+        </mxCell>
+        <mxCell id="ObDau4S1YUMbyhse7tLF-5" edge="1" parent="WIyWlLk6GJQsqaUBKTNV-1" source="kZqmgbLIj4WseujvRfG_-27" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="ObDau4S1YUMbyhse7tLF-3">
+          <mxGeometry relative="1" x="-0.8356" as="geometry">
+            <Array as="points">
+              <mxPoint x="810" y="1150" />
+              <mxPoint x="810" y="1450" />
+              <mxPoint x="150" y="1450" />
+              <mxPoint x="150" y="-380" />
+              <mxPoint x="645" y="-380" />
+            </Array>
+            <mxPoint x="650" y="-380" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="kZqmgbLIj4WseujvRfG_-27" parent="WIyWlLk6GJQsqaUBKTNV-1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="Добавить его в строку поля ввода" vertex="1">
+          <mxGeometry height="60" width="246" x="690" y="1090" as="geometry" />
+        </mxCell>
+        <mxCell id="kZqmgbLIj4WseujvRfG_-38" edge="1" parent="WIyWlLk6GJQsqaUBKTNV-1" source="kZqmgbLIj4WseujvRfG_-34" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;libavoidRouting=1;libavoidLanes=1;" target="kZqmgbLIj4WseujvRfG_-36" value="yes">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="585" y="830" />
+              <mxPoint x="585" y="842" />
+              <mxPoint x="583" y="842" />
+              <mxPoint x="583" y="1025" />
+              <mxPoint x="400" y="1025" />
+              <mxPoint x="400" y="1210" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ObDau4S1YUMbyhse7tLF-8" edge="1" parent="WIyWlLk6GJQsqaUBKTNV-1" source="kZqmgbLIj4WseujvRfG_-34" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="150" y="830.7142857142853" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="kZqmgbLIj4WseujvRfG_-34" parent="WIyWlLk6GJQsqaUBKTNV-1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="Курсор над списком опций и нажата стрелочка вправо/влево?" vertex="1">
+          <mxGeometry height="80" width="380" x="185" y="790" as="geometry" />
+        </mxCell>
+        <mxCell id="ObDau4S1YUMbyhse7tLF-6" edge="1" parent="WIyWlLk6GJQsqaUBKTNV-1" source="kZqmgbLIj4WseujvRfG_-36" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;libavoidLanes=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="ObDau4S1YUMbyhse7tLF-3">
+          <mxGeometry relative="1" x="-0.8609" as="geometry">
+            <Array as="points">
+              <mxPoint x="590" y="1450" />
+              <mxPoint x="150" y="1450" />
+              <mxPoint x="150" y="-380" />
+              <mxPoint x="645" y="-380" />
+            </Array>
+            <mxPoint x="640" y="-320" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="kZqmgbLIj4WseujvRfG_-36" parent="WIyWlLk6GJQsqaUBKTNV-1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="Соответственно изменить текущую модель (перелистнуть опцию вправо при стрелке вправо, влево при стрелке влево)" vertex="1">
+          <mxGeometry height="60" width="340" x="420" y="1180" as="geometry" />
+        </mxCell>
+        <mxCell id="ObDau4S1YUMbyhse7tLF-4" edge="1" parent="WIyWlLk6GJQsqaUBKTNV-1" source="ObDau4S1YUMbyhse7tLF-3" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="kZqmgbLIj4WseujvRfG_-10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ObDau4S1YUMbyhse7tLF-3" parent="WIyWlLk6GJQsqaUBKTNV-1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="Ожидание действий пользователя" vertex="1">
+          <mxGeometry height="60" width="340" x="475" y="-250" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

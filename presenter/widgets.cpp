@@ -176,8 +176,11 @@ sf::VertexArray PhasePortraitArea::form_trajectory(std::string file_name) {
 
     double current_t, current_u, current_v;
 
-    double x0 = x1 + (phase_portrait_area_outline->getSize().x / 2);
-    double y0 = y1 + (phase_portrait_area_outline->getSize().y / 2);
+    // double x0 = x1 + (phase_portrait_area_outline->getSize().x / 2);
+    // double y0 = y1 + (phase_portrait_area_outline->getSize().y / 2);
+
+    double x0 = x1;
+    double y0 = y1 + (phase_portrait_area_outline->getSize().y);
 
     sf::VertexArray points(sf::PrimitiveType::LineStrip);
     
